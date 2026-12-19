@@ -1,0 +1,31 @@
+name: New character
+description: "Who belongs on the roster? Pitch a look, a signature move and a way to dodge it."
+title: "[New character] "
+labels: ["character"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [check existing ideas](https://github.com/dSaulJameson/backstage-games/issues) first. Everything posted here is public.
+        Email Saul@execution.associates for private requests, security issues or rights concerns.
+  - type: input
+    id: name
+    attributes:
+      label: "Who should join?"
+      description: "Stage name and a public link to their work"
+    validations:
+      required: true
+  - type: textarea
+    id: identity
+    attributes:
+      label: "What makes the fighter recognizable?"
+      description: "Outline a costume, stance or running joke. Please leave out private photos."
+    validations:
+      required: true
+  - type: textarea
+    id: move
+    attributes:
+      label: "How would the special work?"
+      description: "Describe the windup, what happens on contact, and how to counter it."
+    validations:
+      required: false

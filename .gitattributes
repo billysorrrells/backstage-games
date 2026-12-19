@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.ttf binary
+*.woff2 binary
+*.mp3 binary
+public/combat2/vendor/*.min.js -diff linguist-generated=true

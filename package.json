@@ -1,0 +1,36 @@
+{
+  "name": "comic-games",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "migrate": "node db/migrate.mjs",
+    "test": "node --test test/*.mjs",
+    "test:game": "node scripts/check-game.mjs",
+    "test:duel": "node scripts/check-combat2.mjs",
+    "build:three": "esbuild node_modules/three/build/three.module.js --bundle --minify --format=esm --legal-comments=inline --outfile=public/combat2/vendor/three.module.min.js",
+    "test:arcade": "node scripts/check-arcade.mjs",
+    "export:fighters": "node scripts/export-fighters.mjs",
+    "export:cast": "node scripts/render-cast.mjs",
+    "pretest": "node scripts/demo.mjs",
+    "prestart": "node scripts/demo.mjs",
+    "demo:art": "node scripts/demo-art.mjs"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.30",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.64.0",
+    "pngjs": "^7.0.0",
+    "three": "0.187.0"
+  },
+  "license": "AGPL-3.0-only"
+}

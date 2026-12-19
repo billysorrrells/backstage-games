@@ -1,0 +1,31 @@
+name: Special move
+description: "Tell us what you’d change about a comic’s power and how it should feel to play."
+title: "[Special move] "
+labels: ["move"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [check existing ideas](https://github.com/dSaulJameson/backstage-games/issues) first. Everything posted here is public.
+        Email Saul@execution.associates for private requests, security issues or rights concerns.
+  - type: input
+    id: name
+    attributes:
+      label: "Which comic and move?"
+      description: "Include the game if it matters."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What should change?"
+      description: "What happens now and what should happen instead?"
+    validations:
+      required: true
+  - type: textarea
+    id: counter
+    attributes:
+      label: "How would opponents respond?"
+      description: "Consider range, damage, timing, blocking or dodging."
+    validations:
+      required: false

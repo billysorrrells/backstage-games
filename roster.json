@@ -1,0 +1,1095 @@
+[
+  {
+    "id": "big-jay-oakerson",
+    "name": "Big Jay Oakerson",
+    "style": 0,
+    "image": "/assets/references/big-jay-oakerson.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/big-jay-oakerson",
+    "move": {
+      "name": "Wallet Whiplash",
+      "kind": "dash",
+      "description": "Rush forward and swing a leather wallet on its chain, sending rivals flying.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/big-jay-oakerson.webp",
+    "card": "/cards/big-jay-oakerson.webp"
+  },
+  {
+    "id": "luis-j-gomez",
+    "name": "Luis J. Gomez",
+    "style": 3,
+    "image": "/assets/references/luis-j-gomez.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/luis-j-gomez",
+    "move": {
+      "name": "Rattlesnake Express",
+      "kind": "blast",
+      "description": "Send a coiled rattlesnake snapping straight down the block.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/luis-j-gomez.webp",
+    "card": "/cards/luis-j-gomez.webp"
+  },
+  {
+    "id": "steve-rannazzisi",
+    "name": "Steve Rannazzisi",
+    "style": 1,
+    "image": "/assets/references/steve-rannazzisi.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/steve-rannizzisi",
+    "move": {
+      "name": "Flight of Fiction",
+      "kind": "blast",
+      "description": "A cartoon plane dives into a fake crash, leaving a trail of smoke.",
+      "origin": "creator",
+      "hook": "Rannazzisi acknowledged on Howard Stern that he made up his story about escaping the World Trade Center on September 11.",
+      "inspiration": "https://www.howardstern.com/news/2015/10/06/exclusive-steve-rannazzisi-comes-clean-about-911-lie-i-hurt-lot-people/"
+    },
+    "portrait": "/fighters/steve-rannazzisi.webp",
+    "card": "/cards/steve-rannazzisi.webp"
+  },
+  {
+    "id": "dave-smith",
+    "name": "Dave Smith",
+    "style": 5,
+    "image": "/assets/references/dave-smith.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/dave-smith",
+    "move": {
+      "name": "Who Builds the Roads?",
+      "description": "Lay down a strip of fresh asphalt that rolls forward and launches a rival.",
+      "kind": "blast",
+      "origin": "creator",
+      "hook": "A road-building gag for the libertarian host of Part of the Problem.",
+      "inspiration": "https://partoftheproblem.com/about"
+    },
+    "portrait": "/fighters/dave-smith.webp",
+    "card": "/cards/dave-smith.webp"
+  },
+  {
+    "id": "ari-shaffir",
+    "name": "Ari Shaffir",
+    "style": 4,
+    "image": "/assets/references/ari-shaffir.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/ari-shaffir",
+    "move": {
+      "hook": "On This Is Not Happening, Ari and Pete Carboni tell both sides of getting separated on their first mushroom trip.",
+      "name": "Two Different Trips",
+      "description": "Send a mushroom spinning down the street and leave a rival seeing two different stages.",
+      "kind": "stun",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=CbDzk4yct2Q"
+    },
+    "portrait": "/fighters/ari-shaffir.webp",
+    "card": "/cards/ari-shaffir.webp"
+  },
+  {
+    "id": "dan-soder",
+    "name": "Dan Soder",
+    "style": 2,
+    "image": "/assets/references/dan-soder.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/dan-soder",
+    "move": {
+      "name": "Golden Rush",
+      "description": "Call in a golden retriever for a running tackle. Jump over the dog or guard to soften the hit.",
+      "kind": "blast",
+      "ground": true,
+      "origin": "creator"
+    },
+    "portrait": "/fighters/dan-soder.webp",
+    "card": "/cards/dan-soder.webp"
+  },
+  {
+    "id": "mark-normand",
+    "name": "Mark Normand",
+    "style": 0,
+    "image": "/assets/references/mark-normand.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/mark-normand",
+    "move": {
+      "hook": "On Surviving Hollywood, Mark explains his running gag of signing off at the end of a set as Kevin Hart.",
+      "name": "Wrong Headliner",
+      "description": "Give the wrong name and rush past the front row before anyone checks the marquee.",
+      "kind": "dash",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=bI71yJYTMfU"
+    },
+    "portrait": "/fighters/mark-normand.webp",
+    "card": "/cards/mark-normand.webp"
+  },
+  {
+    "id": "joe-list",
+    "name": "Joe List",
+    "style": 3,
+    "image": "/assets/references/joe-list.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/joe-list",
+    "move": {
+      "hook": "On The Regz, the comics revisit the flight that brought out Boston Joe when he stood up to a Delta pilot.",
+      "name": "Boston Joe Boards First",
+      "description": "Snap the seat belt sign on and send the next swing back to coach.",
+      "kind": "counter",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=gHl_LcXy3t4&t=1174s"
+    },
+    "portrait": "/fighters/joe-list.webp",
+    "card": "/cards/joe-list.webp"
+  },
+  {
+    "id": "bobby-kelly",
+    "name": "Bobby Kelly",
+    "style": 1,
+    "image": "/assets/references/bobby-kelly.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/robert-kelly",
+    "move": {
+      "hook": "In his Comedy Central Presents half-hour, Bobby explains why he punches butter when he gets angry.",
+      "name": "Butter Knuckles",
+      "description": "Punch a giant stick of butter so hard the splash flips every nearby rival.",
+      "kind": "slam",
+      "origin": "pitch",
+      "inspiration": "https://tv.apple.com/us/episode/robert-kelly/umc.cmc.5u0f8yc7sfp6g74emh9eg15wp?showId=umc.cmc.6mnohyawr1tcht3pu1dd5s6x2"
+    },
+    "portrait": "/fighters/bobby-kelly.webp",
+    "card": "/cards/bobby-kelly.webp"
+  },
+  {
+    "id": "zac-amico",
+    "name": "Zac Amico",
+    "style": 5,
+    "image": "/assets/references/zac-amico.jpg",
+    "photoSource": "https://skankfest.com/comics/zac-amico/",
+    "move": {
+      "name": "Midnight Suplex",
+      "kind": "slam",
+      "description": "Turn the street into a wrestling ring and bounce nearby rivals into the air.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/zac-amico.webp",
+    "card": "/cards/zac-amico.webp"
+  },
+  {
+    "id": "jim-norton",
+    "name": "Jim Norton",
+    "style": 4,
+    "image": "/assets/references/jim-norton.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/jim-norton",
+    "move": {
+      "hook": "On Live from the Table, Jim tells how a friend slipped him backstage for a photo at a KISS concert at Madison Square Garden.",
+      "name": "Backstage Flash",
+      "description": "Sneak past the velvet rope and freeze a rival in the glare of a souvenir photo.",
+      "kind": "stun",
+      "origin": "pitch",
+      "inspiration": "https://podscripts.co/podcasts/the-comedy-cellar-live-from-the-table/robert-de-niro-nick-di-paolo-jim-norton"
+    },
+    "portrait": "/fighters/jim-norton.webp",
+    "card": "/cards/jim-norton.webp"
+  },
+  {
+    "id": "anthony-cumia",
+    "name": "Anthony Cumia",
+    "style": 2,
+    "image": "/assets/references/anthony-cumia.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/anthony-cumia",
+    "move": {
+      "hook": "Anthony's radio break came when he and his brother entered Opie's parody contest with an O.J. Simpson song set to an Otis Redding tune.",
+      "name": "Shock Jock Demo",
+      "description": "Hit play on the contest tape and fire a crackling guitar riff across the stage.",
+      "kind": "blast",
+      "origin": "pitch",
+      "inspiration": "https://www.outkick.com/culture/time-oj-simpson-inspired-one-greatest-radio-shows-all-time"
+    },
+    "portrait": "/fighters/anthony-cumia.webp",
+    "card": "/cards/anthony-cumia.webp"
+  },
+  {
+    "id": "brendan-sagalow",
+    "name": "Brendan Sagalow",
+    "style": 0,
+    "image": "/assets/references/brendan-sagalow.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/brendan-sagalow",
+    "move": {
+      "hook": "On Here's the Scenario, Brendan opens Mike Cannon's car door into a cyclist and becomes the target of a prank involving an invoice.",
+      "name": "Payable on Impact",
+      "description": "Hand the closest rival the bike repair bill and collect the balance in health.",
+      "kind": "drain",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=C6iw7LDv2o4&t=264s"
+    },
+    "portrait": "/fighters/brendan-sagalow.webp",
+    "card": "/cards/brendan-sagalow.webp"
+  },
+  {
+    "id": "mike-cannon",
+    "name": "Mike Cannon",
+    "style": 3,
+    "image": "/assets/references/mike-cannon.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/mike-cannon",
+    "move": {
+      "hook": "In his Don't Tell Comedy set, Mike tells a childhood story about a crow attack.",
+      "name": "Caw and Disorder",
+      "description": "Duck at the last second and let a dive-bombing crow plow straight into a rival.",
+      "kind": "blast",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=qxpOSSYMnmM"
+    },
+    "portrait": "/fighters/mike-cannon.webp",
+    "card": "/cards/mike-cannon.webp"
+  },
+  {
+    "id": "naim-ali",
+    "name": "Na'im Ali",
+    "style": 1,
+    "image": "/assets/references/naim-ali.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/naim-ali",
+    "move": {
+      "name": "Nine Mil",
+      "description": "Fire a single shot from a 9mm pistol. The first rival hit gets knocked back.",
+      "kind": "blast",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/naim-ali.webp",
+    "card": "/cards/naim-ali.webp"
+  },
+  {
+    "id": "dru-montana",
+    "name": "Dru Montana",
+    "style": 5,
+    "image": "/assets/references/dru-montana.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/dru-montana",
+    "move": {
+      "name": "Frog Splash",
+      "kind": "blast",
+      "description": "Launch a huge green frog belly-first at a rival.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/dru-montana.webp",
+    "card": "/cards/dru-montana.webp"
+  },
+  {
+    "id": "kerryn-feehan",
+    "name": "Kerryn Feehan",
+    "style": 4,
+    "image": "/assets/references/kerryn-feehan.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/kerryn-feehan",
+    "move": {
+      "hook": "An OnlyFeehans episode opens with Kerryn's dog Mabel landing a surprise paw punch on guest Jade Catta-Preta.",
+      "name": "Mabel's Southpaw",
+      "description": "Bait a swing from the couch and let Mabel answer with a perfectly timed left paw.",
+      "kind": "counter",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=BZjm_jnGWiU"
+    },
+    "portrait": "/fighters/kerryn-feehan.webp",
+    "card": "/cards/kerryn-feehan.webp"
+  },
+  {
+    "id": "kim-congdon",
+    "name": "Kim Congdon",
+    "style": 2,
+    "image": "/assets/references/kim-congdon.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/kim-congdon",
+    "move": {
+      "hook": "On Broad Topix #225, Kim and Alex joke that Kim finally has photographic proof that she’s Elfalina.",
+      "name": "Elfalina Exposed",
+      "description": "Flash the evidence and leave a rival seeing tiny elves.",
+      "kind": "stun",
+      "origin": "pitch",
+      "inspiration": "https://podcasts.apple.com/us/podcast/ep-225-a-boy-named-moaner/id1392093457?i=1000581331247"
+    },
+    "portrait": "/fighters/kim-congdon.webp",
+    "card": "/cards/kim-congdon.webp"
+  },
+  {
+    "id": "josh-adam-meyers",
+    "name": "Josh Adam Meyers",
+    "style": 0,
+    "image": "/assets/references/josh-adam-meyers.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/josh-adam-meyers",
+    "move": {
+      "hook": "Josh says watching Adam DeVine ditch stand-up for a crowd-pleasing cover gave him the idea for his Comedy Jam format.",
+      "name": "Skip to the Chorus",
+      "description": "Cut the setup short and belt a power chord that blows the front row back.",
+      "kind": "blast",
+      "origin": "pitch",
+      "inspiration": "https://theinterrobang.com/josh-adam-meyers-mad-scientist-jammed-rock-comedy-one-fantastic-show-shares-goddamn-history/"
+    },
+    "portrait": "/fighters/josh-adam-meyers.webp",
+    "card": "/cards/josh-adam-meyers.webp"
+  },
+  {
+    "id": "tony-hinchcliffe",
+    "name": "Tony Hinchcliffe",
+    "style": 3,
+    "image": "/assets/references/tony-hinchcliffe.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/tony-hinchcliffe",
+    "move": {
+      "hook": "On Kill Tony, a kitten sound signals the end of a comic’s minute and an angry bear warns anyone who keeps going.",
+      "name": "You Heard the Kitten",
+      "description": "Cue one tiny meow, then let the bear’s roar freeze the next heckler.",
+      "kind": "stun",
+      "origin": "pitch",
+      "inspiration": "https://podscripts.co/podcasts/kill-tony/kill-tony-423"
+    },
+    "portrait": "/fighters/tony-hinchcliffe.webp",
+    "card": "/cards/tony-hinchcliffe.webp"
+  },
+  {
+    "id": "annie-lederman",
+    "name": "Annie Lederman",
+    "style": 1,
+    "image": "/assets/references/annie-lederman.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/annie-lederman",
+    "move": {
+      "hook": "Around 48:36 on Doug Stanhope’s podcast, Annie jokes that she kicked her twin brother out of the womb first.",
+      "name": "Wombmate Eviction",
+      "description": "Claim the whole room with a flying kick that sends the other tenant packing.",
+      "kind": "dash",
+      "origin": "pitch",
+      "inspiration": "https://podscripts.co/podcasts/the-doug-stanhope-podcast/tour-bus-enemas-and-vegas-debauchery-w-annie-lederman"
+    },
+    "portrait": "/fighters/annie-lederman.webp",
+    "card": "/cards/annie-lederman.webp"
+  },
+  {
+    "id": "alex-scarlato",
+    "name": "Alex Scarlato",
+    "style": 5,
+    "image": "/assets/references/alex-and-mike.png",
+    "photoSource": "https://www.instagram.com/iamalexscar/",
+    "move": {
+      "hook": "On Broad Topix #233, Alex gets to hear her own eulogy when Kim stages a hypothetical funeral for her.",
+      "name": "Open Casket Comeback",
+      "description": "Play dead until a rival swings, then sit bolt upright and hit back.",
+      "kind": "counter",
+      "origin": "pitch",
+      "inspiration": "https://podcasts.apple.com/us/podcast/ep-233-the-funeral-of-alex-scarlato/id1392093457?i=1000588356427"
+    },
+    "portrait": "/fighters/alex-scarlato.webp",
+    "portraitSource": "User-provided pair photo",
+    "card": "/cards/alex-scarlato.webp"
+  },
+  {
+    "id": "mike-harrington",
+    "name": "Mike Harrington",
+    "style": 4,
+    "image": "/assets/references/alex-and-mike.png",
+    "photoSource": "https://www.youtube.com/@TheMHarrington",
+    "move": {
+      "hook": "At Skankfest 2019, Mike stepped into the ring to face his own boss, Luis J. Gomez.",
+      "name": "Performance Review",
+      "description": "Clock in, duck the boss’s swing and stamp a rejection across his forehead.",
+      "kind": "counter",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=ubUN104Fm5s"
+    },
+    "portrait": "/fighters/mike-harrington.webp",
+    "portraitSource": "User-provided pair photo",
+    "card": "/cards/mike-harrington.webp"
+  },
+  {
+    "id": "tim-dillon",
+    "name": "Tim Dillon",
+    "style": 2,
+    "image": "/assets/references/tim-dillon.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/tim-dillon",
+    "move": {
+      "name": "Fake Business",
+      "kind": "blast",
+      "description": "Hurl a brick of cash and send the recipient flying.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/tim-dillon.webp",
+    "card": "/cards/tim-dillon.webp"
+  },
+  {
+    "id": "bert-kreischer",
+    "name": "Bert Kreischer",
+    "style": 0,
+    "image": "/assets/references/bert-kreischer.png",
+    "photoSource": "https://thestandnyc.com/comedians/bert-kreischer",
+    "move": {
+      "hook": "In his Machine routine, Bert tells the story of getting swept into a train robbery on a trip to Russia.",
+      "name": "The Machine Express",
+      "description": "Barrel down the train aisle and punch the nearest rival?s ticket.",
+      "kind": "dash",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=paG1-lPtIXA"
+    },
+    "portrait": "/fighters/bert-kreischer.webp",
+    "card": "/cards/bert-kreischer.webp"
+  },
+  {
+    "id": "tom-segura",
+    "name": "Tom Segura",
+    "style": 3,
+    "image": "/assets/references/tom-segura.png",
+    "photoSource": "https://improv.com/comic/tom+segura/",
+    "move": {
+      "hook": "In Mostly Stories, Tom reenacts a Scared Straight exchange where an inmate can’t get past a kid’s answer about bikes.",
+      "name": "BIKES!",
+      "description": "Bark one word and send a riderless BMX hurtling across the stage.",
+      "kind": "blast",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=LOvj5iiCmO8"
+    },
+    "portrait": "/fighters/tom-segura.webp",
+    "card": "/cards/tom-segura.webp"
+  },
+  {
+    "id": "tim-butterly",
+    "name": "Tim Butterly",
+    "style": 1,
+    "image": "/assets/references/tim-butterly.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/tim-butterly",
+    "move": {
+      "name": "Kill ’Em with Kindness",
+      "kind": "counter",
+      "description": "Welcome an incoming swing with a friendly jiu-jitsu reversal.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/tim-butterly.webp",
+    "card": "/cards/tim-butterly.webp"
+  },
+  {
+    "id": "shane-gillis",
+    "name": "Shane Gillis",
+    "style": 5,
+    "image": "/assets/references/shane-gillis.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/shane-gillis",
+    "move": {
+      "name": "One More Round",
+      "kind": "stun",
+      "description": "Slide over one too many beers and leave a rival wobbling.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/shane-gillis.webp",
+    "card": "/cards/shane-gillis.webp"
+  },
+  {
+    "id": "mike-rainey",
+    "name": "Mike Rainey",
+    "style": 4,
+    "image": "/assets/references/mike-rainey.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/mike-rainey",
+    "move": {
+      "name": "Mixtape Meltdown",
+      "kind": "stun",
+      "description": "Turn a rival into a confused wannabe rapper who forgets the next bar.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/mike-rainey.webp",
+    "card": "/cards/mike-rainey.webp"
+  },
+  {
+    "id": "lemaire-lee",
+    "name": "LeMaire Lee",
+    "style": 2,
+    "image": "/assets/references/lemaire-lee.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/lemaire-lee",
+    "move": {
+      "hook": "Around 43:18 on Matt and Shane’s Secret Podcast #618, LeMaire pitches a sketch about playing a cop in a shirt that simply says COP.",
+      "name": "Officer LeMaire",
+      "description": "Flash the word COP on a button-down and watch a rival freeze in disbelief.",
+      "kind": "stun",
+      "origin": "pitch",
+      "inspiration": "https://www.mssecretpodcast.com/videos/episode-618-officer-lemaire/"
+    },
+    "portrait": "/fighters/lemaire-lee.webp",
+    "card": "/cards/lemaire-lee.webp"
+  },
+  {
+    "id": "nate-marshall",
+    "name": "Nate Marshall",
+    "style": 0,
+    "image": "/assets/references/nate-marshall.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/nate-marshall",
+    "move": {
+      "hook": "On Matt and Shane’s Secret Podcast #586, the guys compare Nate to a vampire after he sleeps through the daylight at Skankfest.",
+      "name": "Day Four Dracula",
+      "description": "Emerge at sundown and cure a festival hangover by stealing a rival’s health.",
+      "kind": "drain",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=A05qZOJuneo&t=155s"
+    },
+    "portrait": "/fighters/nate-marshall.webp",
+    "card": "/cards/nate-marshall.webp"
+  },
+  {
+    "id": "shawn-gardini",
+    "name": "Shawn Gardini",
+    "style": 3,
+    "image": "/assets/references/shawn-gardini.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/shawn-gardini",
+    "move": {
+      "hook": "At 3:50 in The Hangover podcast episode, Shawn gets pegged as the guy who ends up wrestling in the yard at a party.",
+      "name": "Backyard Main Event",
+      "description": "Turn the cookout into a wrestling show with a lawn-shaking elbow drop.",
+      "kind": "slam",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=3doV0fpPDVA&t=230s"
+    },
+    "portrait": "/fighters/shawn-gardini.webp",
+    "card": "/cards/shawn-gardini.webp"
+  },
+  {
+    "id": "chris-faga",
+    "name": "Chris Faga",
+    "style": 1,
+    "image": "/assets/references/chris-faga.jpg",
+    "photoSource": "https://weownthelaughs.com/2025/01/comedian-of-the-day-1-10-25-chris-faga/",
+    "move": {
+      "hook": "On The Bonfire’s A Knight’s Tale, Chris and Mike Harrington preview the armored knight fights they’re hosting at Hammerstein Ballroom.",
+      "name": "Brooklyn Black Knight",
+      "description": "Drop the visor and land in a suit of armor hard enough to bounce nearby rivals.",
+      "kind": "slam",
+      "origin": "pitch",
+      "inspiration": "https://podcasts.apple.com/us/podcast/the-bonfire-with-big-jay-oakerson-and-robert-kelly/id1396697981?i=1000801578045"
+    },
+    "portrait": "/fighters/chris-faga.webp",
+    "card": "/cards/chris-faga.webp"
+  },
+  {
+    "id": "christina-pazsitzky",
+    "name": "Christina Pazsitzky",
+    "style": 5,
+    "image": "/assets/references/christina-pazsitzky.webp",
+    "photoSource": "https://skankfest.com/comics/christina-p/",
+    "move": {
+      "hook": "In a Your Mom’s House clip, Christina explains the Pazsitzky Effect through a shower that sprays water all over the bathroom floor.",
+      "name": "The Pazsitzky Effect",
+      "description": "Finally turn the showerhead away from the floor and blast a rival instead.",
+      "kind": "blast",
+      "origin": "pitch",
+      "inspiration": "https://www.youtube.com/watch?v=EMx5oNCOmQk"
+    },
+    "portrait": "/fighters/christina-pazsitzky.webp",
+    "card": "/cards/christina-pazsitzky.webp"
+  },
+  {
+    "id": "colum-tyrrell",
+    "name": "Colum Tyrrell",
+    "style": 4,
+    "image": "/assets/references/colum-tyrrell.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/colum-tyrrell",
+    "move": {
+      "name": "Paddy’s Pipe",
+      "kind": "stun",
+      "description": "Play a snake-charming tune that stops a rival in their tracks.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/colum-tyrrell.webp",
+    "card": "/cards/colum-tyrrell.webp"
+  },
+  {
+    "id": "crack-amico",
+    "name": "Crack Amico",
+    "style": 2,
+    "image": "/assets/references/crack-amico.webp",
+    "photoSource": "https://skankfest.com/comics/crack-amico/",
+    "move": {
+      "name": "Diss Track",
+      "kind": "blast",
+      "description": "Spit a verse so hard the sound wave knocks the listener back.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/crack-amico.webp",
+    "card": "/cards/crack-amico.webp"
+  },
+  {
+    "id": "joe-derosa",
+    "name": "Joe DeRosa",
+    "style": 0,
+    "image": "/assets/references/joe-derosa.png",
+    "photoSource": "User-provided reference",
+    "move": {
+      "name": "Eau de Rosa",
+      "kind": "stun",
+      "description": "Let loose a rolling green cloud of stink. One whiff leaves a rival dazed.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/joe-derosa.webp",
+    "card": "/cards/joe-derosa.webp",
+    "alternateImage": "/assets/references/joe-derosa-alt.png"
+  },
+  {
+    "id": "michael-ridley",
+    "name": "Michael Ridley",
+    "style": 1,
+    "image": "/assets/references/michael-ridley.png",
+    "photoSource": "User-provided reference",
+    "move": {
+      "name": "Kiss & Croak",
+      "kind": "stun",
+      "description": "Blow a kiss that turns a rival into a frog for a moment. Guard to break the spell.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/michael-ridley.webp",
+    "card": "/cards/michael-ridley.webp"
+  },
+  {
+    "id": "ben-avery",
+    "name": "Ben Avery",
+    "style": 4,
+    "image": "/assets/references/lemonparty.png",
+    "photoSource": "User-provided group photo, center",
+    "move": {
+      "name": "Bullet Time",
+      "kind": "counter",
+      "description": "Lean back into a cascade of green code and turn an incoming hit against its sender.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/ben-avery.webp",
+    "card": "/cards/ben-avery.webp"
+  },
+  {
+    "id": "jace-avery",
+    "name": "Jace Avery",
+    "style": 2,
+    "image": "/assets/references/lemonparty.png",
+    "photoSource": "User-provided group photo, second from left",
+    "move": {
+      "name": "Frame by Frame",
+      "kind": "stun",
+      "description": "Send a pencil flying and redraw a rival as a frantic flipbook cartoon until the stun wears off.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/jace-avery.webp",
+    "card": "/cards/jace-avery.webp"
+  },
+  {
+    "id": "devan-costa",
+    "name": "Devan Costa",
+    "style": 3,
+    "image": "/assets/references/lemonparty.png",
+    "photoSource": "User-provided group photo, second from right",
+    "move": {
+      "name": "Full Court Crash",
+      "kind": "slam",
+      "description": "Dunk a basketball into the pavement and bounce nearby opponents into the air.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/devan-costa.webp",
+    "card": "/cards/devan-costa.webp"
+  },
+  {
+    "id": "sam-tripoli",
+    "name": "Sam Tripoli",
+    "style": 0,
+    "image": "/assets/references/sam-tripoli.png",
+    "photoSource": "https://improv.com/comic/sam%20tripoli/",
+    "move": {
+      "name": "Foil the Plan",
+      "kind": "counter",
+      "description": "Raise a glittering foil hat and bounce the next hit straight back.",
+      "origin": "pitch",
+      "hook": "Sam hosts Tin Foil Hat, a podcast about conspiracies.",
+      "inspiration": "https://podcasts.apple.com/us/podcast/tin-foil-hat-with-sam-tripoli/id577245086"
+    },
+    "portrait": "/fighters/sam-tripoli.webp",
+    "card": "/cards/sam-tripoli.webp"
+  },
+  {
+    "id": "brad-williams",
+    "name": "Brad Williams",
+    "style": 1,
+    "image": "/assets/references/brad-williams.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/brad-williams",
+    "move": {
+      "name": "Five Point Landing",
+      "kind": "slam",
+      "description": "Drop a giant starfish on the pavement and launch everyone nearby.",
+      "origin": "pitch",
+      "hook": "Starfish is one of Brad's stand-up specials.",
+      "inspiration": "https://bradwilliamscomedy.com/"
+    },
+    "portrait": "/fighters/brad-williams.webp",
+    "card": "/cards/brad-williams.webp"
+  },
+  {
+    "id": "ian-fidance",
+    "name": "Ian Fidance",
+    "style": 2,
+    "image": "/assets/references/ian-fidance.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/ian-fidance",
+    "move": {
+      "name": "Pick It Up!",
+      "kind": "blast",
+      "description": "Fire a blast of checkerboard brass that knocks a rival down the block.",
+      "origin": "pitch",
+      "hook": "Ian went on The Punk Rock MBA to defend ska.",
+      "inspiration": "https://www.youtube.com/watch?v=GLLht3hbWdc"
+    },
+    "portrait": "/fighters/ian-fidance.webp",
+    "card": "/cards/ian-fidance.webp"
+  },
+  {
+    "id": "kevin-ryan",
+    "name": "Kevin Ryan",
+    "style": 3,
+    "image": "/assets/references/kevin-ryan.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/kevin-ryan",
+    "move": {
+      "name": "Put a Lid on It",
+      "kind": "counter",
+      "description": "Catch a hit on a metal trash can lid and send it right back.",
+      "origin": "pitch",
+      "hook": "Kippy and Foley take garbage questions from listeners on Are You Garbage?",
+      "inspiration": "https://www.youtube.com/watch?v=PN1TYahrCe4"
+    },
+    "portrait": "/fighters/kevin-ryan.webp",
+    "card": "/cards/kevin-ryan.webp"
+  },
+  {
+    "id": "h-foley",
+    "name": "H. Foley",
+    "style": 4,
+    "image": "/assets/references/h-foley.png",
+    "photoSource": "User-provided reference",
+    "move": {
+      "name": "Bulk Pickup",
+      "kind": "slam",
+      "description": "Drop an entire living room on the curb. The impact launches nearby rivals.",
+      "origin": "pitch",
+      "hook": "Foley and Kevin Ryan took Are You Garbage? from the podcast to a live comedy special.",
+      "inspiration": "https://www.youtube.com/watch?v=-RDaxlMvdt4"
+    },
+    "portrait": "/fighters/h-foley.webp",
+    "card": "/cards/h-foley.webp",
+    "alternateImage": "/assets/references/h-foley-alt.png"
+  },
+  {
+    "id": "felipe-esparza",
+    "name": "Felipe Esparza",
+    "style": 5,
+    "image": "/assets/references/felipe-esparza.png",
+    "photoSource": "https://thestandnyc.com/comedians/felipe-esparza",
+    "move": {
+      "name": "Say It Twice",
+      "kind": "blast",
+      "description": "Send two speech bubbles down the street in one bilingual burst.",
+      "origin": "pitch",
+      "hook": "Felipe recorded Bad Decisions in both English and Spanish.",
+      "inspiration": "https://www.fastcompany.com/90545561/with-his-bilingual-netflix-special-felipe-esparza-is-found-in-translation"
+    },
+    "portrait": "/fighters/felipe-esparza.webp",
+    "card": "/cards/felipe-esparza.webp"
+  },
+  {
+    "id": "jared-freid",
+    "name": "Jared Freid",
+    "style": 0,
+    "image": "/assets/references/jared-freid.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/jared-freid",
+    "move": {
+      "name": "Left on Read",
+      "kind": "stun",
+      "description": "Send a typing bubble that leaves your opponent waiting for a reply.",
+      "origin": "pitch",
+      "hook": "Jared and Jordana Abraham unpack dating dilemmas on U Up?",
+      "inspiration": "https://www.betches.com/podcasts/u-up"
+    },
+    "portrait": "/fighters/jared-freid.webp",
+    "card": "/cards/jared-freid.webp"
+  },
+  {
+    "id": "dave-attell",
+    "name": "Dave Attell",
+    "style": 1,
+    "image": "/assets/references/dave-attell.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/dave-attell",
+    "move": {
+      "name": "Hot Cross Buns",
+      "kind": "blast",
+      "description": "Launch a piping hot bun that knocks the other comic off their mark.",
+      "origin": "pitch",
+      "hook": "Hot Cross Buns is Dave's Netflix comedy special.",
+      "inspiration": "https://www.netflix.com/title/81728938"
+    },
+    "portrait": "/fighters/dave-attell.webp",
+    "card": "/cards/dave-attell.webp"
+  },
+  {
+    "id": "tj-miller",
+    "name": "T.J. Miller",
+    "style": 2,
+    "image": "/assets/references/tj-miller.png",
+    "photoSource": "https://improv.com/comic/t.j.%20miller/",
+    "move": {
+      "name": "Three Ring Crash",
+      "kind": "slam",
+      "description": "Juggle three circus balls and drop them all at once to launch nearby rivals.",
+      "origin": "pitch",
+      "hook": "T.J. brings his juggling skills to The Philosophy Circus.",
+      "inspiration": "https://www.ticketmaster.com/artist/1541334?tt_scene=anchor_view"
+    },
+    "portrait": "/fighters/tj-miller.webp",
+    "card": "/cards/tj-miller.webp"
+  },
+  {
+    "id": "chloe-labranche",
+    "name": "Chloe LaBranche",
+    "style": 3,
+    "image": "/assets/references/chloe-labranche.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/chloe-labranche",
+    "move": {
+      "name": "Clutch Your Pearls",
+      "kind": "stun",
+      "description": "Fling a string of pearls that tangles up a rival for a beat.",
+      "origin": "pitch",
+      "hook": "Chloe's Skankfest bio introduces her as a retired debutante.",
+      "inspiration": "https://skankfest.com/south/comic/chloe-labranche/"
+    },
+    "portrait": "/fighters/chloe-labranche.webp",
+    "card": "/cards/chloe-labranche.webp"
+  },
+  {
+    "id": "mike-finoia",
+    "name": "Mike Finoia",
+    "style": 4,
+    "image": "/assets/references/mike-finoia.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/mike-finoia",
+    "move": {
+      "name": "Extended Jam",
+      "kind": "blast",
+      "description": "Send a screaming guitar solo across the stage and blow a rival back.",
+      "origin": "pitch",
+      "hook": "Mike interviewed musicians about their favorite music on JamCast.",
+      "inspiration": "https://www.sevendaysvt.com/music/soundbites-nyc-comedian-mike-finoia-to-record-album-at-vermont-comedy-club-3811514/"
+    },
+    "portrait": "/fighters/mike-finoia.webp",
+    "card": "/cards/mike-finoia.webp"
+  },
+  {
+    "id": "katherine-blanford",
+    "name": "Katherine Blanford",
+    "style": 5,
+    "image": "/assets/references/katherine-blanford.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/katherine-blanford",
+    "move": {
+      "name": "Rodeo Exit",
+      "kind": "dash",
+      "description": "Spin a lasso and charge through anyone in your path.",
+      "origin": "pitch",
+      "hook": "Katherine titled her stand-up special Catholic Cowgirl.",
+      "inspiration": "https://www.youtube.com/watch?v=H35bMrQLI5o"
+    },
+    "portrait": "/fighters/katherine-blanford.webp",
+    "card": "/cards/katherine-blanford.webp"
+  },
+  {
+    "id": "james-donald-forbes-mccann",
+    "name": "James Donald Forbes McCann",
+    "style": 0,
+    "image": "/assets/references/james-donald-forbes-mccann.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/james-donald-forbes-mccann",
+    "move": {
+      "name": "The Catamaran Plan",
+      "kind": "dash",
+      "description": "Ride a twin-hulled sailboat through the crowd and knock rivals aside.",
+      "origin": "pitch",
+      "hook": "James built an entire podcast around his plan to buy a catamaran.",
+      "inspiration": "https://podcasts.apple.com/us/podcast/the-james-donald-forbes-mccann-catamaran-plan/id1600020707"
+    },
+    "portrait": "/fighters/james-donald-forbes-mccann.webp",
+    "card": "/cards/james-donald-forbes-mccann.webp",
+    "shortName": "James McCann"
+  },
+  {
+    "id": "vinny-guadagnino",
+    "name": "Vinny Guadagnino",
+    "style": 1,
+    "image": "/assets/references/vinny-guadagnino.png",
+    "photoSource": "https://improv.com/comic/vinny%20guadagnino/",
+    "move": {
+      "name": "Spin Cycle",
+      "kind": "slam",
+      "description": "Put the street on spin and toss nearby fighters into the air.",
+      "origin": "pitch",
+      "hook": "Vinny helped make gym, tan, laundry a Jersey Shore ritual.",
+      "inspiration": "https://www.mensjournal.com/entertainment/the-final-season-of-jersey-shore-mike-the-situation-sorrentino-and-vinny-guadagnino-explain-how-gtl-has-evolved-since-2009"
+    },
+    "portrait": "/fighters/vinny-guadagnino.webp",
+    "card": "/cards/vinny-guadagnino.webp"
+  },
+  {
+    "id": "krystyna-hutchinson",
+    "name": "Krystyna Hutchinson",
+    "style": 2,
+    "image": "/assets/references/krystyna-hutchinson.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/krystyna-hutchinson",
+    "move": {
+      "name": "Heart in the Mail",
+      "kind": "drain",
+      "description": "Snatch a heart from a nearby rival and mail yourself some health.",
+      "origin": "pitch",
+      "hook": "Krystyna and Corinne Fisher read relationship letters on Guys We F****d.",
+      "inspiration": "https://shows.acast.com/guys-we-fd"
+    },
+    "portrait": "/fighters/krystyna-hutchinson.webp",
+    "card": "/cards/krystyna-hutchinson.webp"
+  },
+  {
+    "id": "sienna-hubert-ross",
+    "name": "Sienna Hubert-Ross",
+    "style": 3,
+    "image": "/assets/references/sienna-hubert-ross.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/sienna-hubert-ross",
+    "move": {
+      "name": "Dead Ringer",
+      "kind": "counter",
+      "description": "Mirror the next attack with a perfect impression and hit its owner back.",
+      "origin": "pitch",
+      "hook": "Sienna broke through with her celebrity and political impressions.",
+      "inspiration": "https://siennahubertross.com/"
+    },
+    "portrait": "/fighters/sienna-hubert-ross.webp",
+    "card": "/cards/sienna-hubert-ross.webp"
+  },
+  {
+    "id": "brendan-schaub",
+    "name": "Brendan Schaub",
+    "style": 4,
+    "image": "/assets/references/brendan-schaub.png",
+    "photoSource": "https://improv.com/comic/brendan%20schaub/",
+    "move": {
+      "name": "Roll With It",
+      "kind": "blast",
+      "description": "Send a tumbling pickup across the street to knock a rival back.",
+      "origin": "pitch",
+      "hook": "Shane Gillis and Dan Soder talked about Brendan rolling his truck on We Might Be Drunk.",
+      "inspiration": "https://www.youtube.com/watch?v=ejHFRcwOosk"
+    },
+    "portrait": "/fighters/brendan-schaub.webp",
+    "card": "/cards/brendan-schaub.webp"
+  },
+  {
+    "id": "matt-mccusker",
+    "name": "Matt McCusker",
+    "style": 5,
+    "image": "/assets/references/matt-mccusker.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/matt-mccusker",
+    "move": {
+      "name": "432 Hz",
+      "kind": "stun",
+      "description": "Play a flute note so hypnotic it stops a rival in their tracks.",
+      "origin": "pitch",
+      "hook": "Matt played his 432 Hz flute for Shane on their podcast.",
+      "inspiration": "https://www.youtube.com/watch?v=RIGnu4RkF5o"
+    },
+    "portrait": "/fighters/matt-mccusker.webp",
+    "card": "/cards/matt-mccusker.webp"
+  },
+  {
+    "id": "jamar-neighbors",
+    "name": "Jamar Neighbors",
+    "style": 0,
+    "image": "/assets/references/jamar-neighbors.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/jamar-neighbors",
+    "move": {
+      "name": "The Wave",
+      "kind": "slam",
+      "description": "Raise a tidal wave on both sides and launch the front row.",
+      "origin": "pitch",
+      "hook": "Jamar was part of The Wave, the crew that reacted to jokes on Roast Battle.",
+      "inspiration": "https://theinterrobang.com/get-know-wave-roast-battles-controversial-threesome/"
+    },
+    "portrait": "/fighters/jamar-neighbors.webp",
+    "card": "/cards/jamar-neighbors.webp"
+  },
+  {
+    "id": "aaron-berg",
+    "name": "Aaron Berg",
+    "style": 1,
+    "image": "/assets/references/aaron-berg.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/aaron-berg",
+    "move": {
+      "name": "25 Sets",
+      "kind": "dash",
+      "description": "Sprint past a row of microphones and bowl over anyone between gigs.",
+      "origin": "pitch",
+      "hook": "The documentary 25 Sets follows Aaron's attempt to perform 25 sets in a single night.",
+      "inspiration": "https://tubitv.com/movies/535645/25-sets"
+    },
+    "portrait": "/fighters/aaron-berg.webp",
+    "card": "/cards/aaron-berg.webp"
+  },
+  {
+    "id": "nina-kharoufeh",
+    "name": "Nina Kharoufeh",
+    "style": 2,
+    "image": "/assets/references/nina-kharoufeh.jpg",
+    "photoSource": "https://thestandnyc.com/comedians/nina-kharoufeh",
+    "move": {
+      "name": "Beat the Bell",
+      "kind": "counter",
+      "description": "Slip an incoming hit and answer it with a boxing glove counter.",
+      "origin": "pitch",
+      "hook": "Nina has competed as an amateur boxer alongside her comedy career.",
+      "inspiration": "https://www.youtube.com/watch?v=29txYrj5XZY"
+    },
+    "portrait": "/fighters/nina-kharoufeh.webp",
+    "card": "/cards/nina-kharoufeh.webp"
+  },
+  {
+    "id": "josie-marcellino",
+    "name": "Josie Marcellino",
+    "style": 3,
+    "image": "/assets/references/josie-marcellino-varsity.png",
+    "alternateImage": "/assets/references/josie-marcellino-smile.png",
+    "photoSource": "User-provided portraits and stage photo",
+    "move": {
+      "name": "Summer Roast",
+      "kind": "blast",
+      "description": "Hurl a flaming trophy and roast the rival in its path.",
+      "origin": "pitch",
+      "hook": "Josie won Philadelphia's Summer Roast tournament.",
+      "inspiration": "https://www.lafayettecomedy.com/comedians/josie-marcellino"
+    },
+    "portrait": "/fighters/josie-marcellino.webp",
+    "card": "/cards/josie-marcellino.webp"
+  },
+  {
+    "id": "christine-evans",
+    "name": "Christine Evans",
+    "style": 4,
+    "image": "/assets/references/christine-evans.png",
+    "photoSource": "User-provided reference",
+    "move": {
+      "name": "Stoke the Bonfire",
+      "kind": "slam",
+      "description": "Ignite a roaring campfire that launches everyone standing close.",
+      "origin": "pitch",
+      "hook": "Christine produced The Bonfire and co-founded Skankfest.",
+      "inspiration": "https://theinterrobang.com/let-skanfest-founders-new-life-coaches/"
+    },
+    "portrait": "/fighters/christine-evans.webp",
+    "card": "/cards/christine-evans.webp"
+  },
+  {
+    "id": "rebecca-trent",
+    "name": "Rebecca Trent",
+    "style": 5,
+    "image": "/assets/references/rebecca-trent.png",
+    "photoSource": "User-provided reference (left)",
+    "move": {
+      "name": "Last Call",
+      "kind": "dash",
+      "description": "Charge through the swinging doors and show your rivals the exit.",
+      "origin": "pitch",
+      "hook": "Rebecca built The Creek and the Cave in Queens and took the club to Austin.",
+      "inspiration": "https://creekandcave.com/about"
+    },
+    "portrait": "/fighters/rebecca-trent.webp",
+    "card": "/cards/rebecca-trent.webp"
+  },
+  {
+    "id": "joe-rogan",
+    "name": "Joe Rogan",
+    "style": 1,
+    "image": "/assets/references/joe-rogan.png",
+    "photoSource": "User-supplied character select screenshot, right side",
+    "move": {
+      "name": "Pocket Roundhouse",
+      "kind": "slam",
+      "description": "Two feet tall. Get right up to their shins and whip a low roundhouse that launches them skyward. A jump or a step back leaves you wide open.",
+      "origin": "creator"
+    },
+    "portrait": "/fighters/joe-rogan.webp",
+    "card": "/cards/joe-rogan.webp"
+  }
+]

@@ -1,0 +1,99 @@
+<footer id="feedback">
+  <a href="https://github.com/dSaulJameson/backstage-games">Source code on GitHub</a>
+  <a href="/contribute.html">Suggest a character, move or game</a>
+  <button id="contactOpen" aria-haspopup="dialog">Contact Saul</button>
+  <a href="mailto:Saul@execution.associates">Saul@execution.associates</a>
+</footer>
+<dialog id="contactPanel" aria-labelledby="contactTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="contactTitle">Contact Saul</h2>
+  <p>Want to discuss an idea publicly? <a href="/contribute.html">Contribute on GitHub</a>. Use this form for private feedback.</p>
+  <p>I’m open to suggestions, especially from comics who’d like to change their special move. Tell me what you’d like to see.</p>
+  <form id="contactForm">
+    <label>Topic<select name="topic">
+      <option value="idea">Game suggestion</option>
+      <option value="move">Special move change</option>
+      <option value="bug">Bug report</option>
+      <option value="other">Something else</option>
+    </select></label>
+    <label hidden>Which comic?<input name="comic" maxlength="80" disabled></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>Message<textarea name="message" rows="4" maxlength="1800" required></textarea></label>
+    <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
+    <button class="primary" type="submit">Send message</button>
+  </form>
+  <p id="contactStatus" role="status" tabindex="-1"></p>
+  <p>Or email <a href="mailto:Saul@execution.associates">Saul@execution.associates</a> directly.</p>
+</dialog>
+<dialog id="accountPanel" aria-labelledby="accountTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="accountTitle">Player account</h2>
+  <form id="credentials">
+    <div class="switch" role="group" aria-label="Account action">
+      <button type="button" data-auth="login">Sign in</button>
+      <button type="button" data-auth="register">Create account</button>
+      <button type="button" data-auth="magic">Magic link</button>
+    </div>
+    <div id="accountFields">
+      <p id="accountHint">Sign in to save your keyboard controls across devices and rank in Comedy Combat.</p>
+      <label hidden><span>Public player name <em id="optionalTag" hidden>Optional</em></span><input id="playerTag" autocomplete="nickname" maxlength="22" required disabled></label>
+      <label>Email<input id="playerEmail" type="email" autocomplete="email" required></label>
+      <label>Password<input id="playerPassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+      <button class="primary" id="authenticate" type="submit">Sign in</button>
+    </div>
+    <div id="linkSent" role="status" hidden>
+      <svg viewBox="0 0 32 24" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="3"/><path d="m2 3 14 11L30 3"/></svg>
+      <h3>Check your inbox</h3>
+      <p>We sent a sign-in link to <strong id="linkAddress" dir="auto"></strong>.</p>
+      <p>Use it once within 10 minutes. You can play as a guest while you wait.</p>
+      <button type="button" id="newLink">Request another link</button>
+    </div>
+    <button type="button" id="guestPlay">Play as guest</button>
+  </form>
+  <div id="myAccount" hidden>
+    <strong id="publicName" dir="auto"></strong>
+    <p>Your Comedy Combat wins count toward the daily, weekly and monthly leaderboards. Extra players on this device play as guests.</p>
+    <button id="editKeys" aria-haspopup="dialog">Keyboard controls</button>
+    <form id="passwordSetup" hidden>
+      <h3>Set a password</h3>
+      <p>Signing in with a magic link verifies your email and can clear a password set before verification. You can add a password now or keep using email links.</p>
+      <label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="8" maxlength="128" placeholder="8–128 characters" required></label>
+      <button type="submit" id="setPassword" class="primary">Set password</button>
+    </form>
+    <p id="passwordSaved" role="status" hidden>Password saved. You can sign in with a password or a magic link.</p>
+    <button id="signOut">Sign out</button>
+  </div>
+  <p id="accountError" role="alert"></p>
+</dialog>
+<dialog id="keyPanel" aria-labelledby="keyTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="keyTitle">Keyboard controls</h2>
+  <div class="switch" role="group" aria-label="Keyboard layout">
+    <button data-layout="combat">Comedy Combat</button>
+    <button data-layout="arcade">Other games</button>
+  </div>
+  <p id="keyHint">Select a key, then press its replacement. If it’s already in use, the two keys swap.</p>
+  <div id="keyGrid"></div>
+  <p id="keyStatus" role="status"></p>
+  <div class="keyActions">
+    <button id="resetKeys">Restore defaults</button>
+    <button id="saveKeys" class="primary">Save changes</button>
+  </div>
+</dialog>
+<dialog id="leaderboard" aria-labelledby="rankTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="rankTitle">Leaderboard</h2>
+  <p id="rankGame">Comedy Combat wins</p>
+  <div class="switch" role="group" aria-label="Leaderboard period">
+    <button data-period="daily">Daily</button>
+    <button data-period="weekly">Weekly</button>
+    <button data-period="monthly">Monthly</button>
+  </div>
+  <p id="rankTime"></p>
+  <p id="rankMessage" role="status"></p>
+  <table hidden aria-labelledby="rankTitle">
+    <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Wins</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <button id="rankLogin">Sign in to rank</button>
+</dialog>

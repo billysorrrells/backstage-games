@@ -1,0 +1,52 @@
+#bill { position: absolute; inset: 0; z-index: -2 }
+#bill.illustrated {
+  background: radial-gradient(ellipse 24% 110% at 50% 50%,#0c090d 45%,transparent),
+    radial-gradient(ellipse 32% 95% at 11% 55%,#ff7838,#c6132a 46%,transparent),
+    radial-gradient(ellipse 33% 100% at 91% 56%,#31e3ff,#145fbd 49%,transparent),
+    #090811;
+}
+#bill.illustrated::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-conic-gradient(from 4deg at 50% 58%,#070415b3 0 1deg,transparent 1.4deg 4deg,#140a2340 4deg 7deg,transparent 7deg 8deg),
+    radial-gradient(#08031682 1px,transparent 1.4px) 0 0/5px 5px;
+  mask-image: linear-gradient(90deg,black,transparent 42% 58%,black);
+}
+#bill .challenger {
+  --tone: #ff3749;
+  position: absolute; top: 0; left: 0; width: 36%; height: 100%; overflow: hidden;
+  background: none; border-radius: 0; border: 0; padding: 0; transform: none;
+}
+#bill .right { left: auto; right: 0; --tone: #37caff }
+#bill canvas {
+  position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(-4px 1px 0 var(--tone)) drop-shadow(5px 4px 6px #070710aa);
+}
+#bill .right canvas { transform: translateX(-50%) scaleX(-1) }
+#bill .challenger span {
+  position: absolute; bottom: 7%; left: 6%; font: 400 clamp(13px,1.6vw,27px)/1.15 var(--display);
+  border-left: .24em solid var(--tone); background: #080713ec; color: var(--paper);
+  padding: .18em .58em; transform: skew(-10deg); box-shadow: 0 2px var(--tone);
+}
+#bill .right span { left: auto; right: 6%; border-left: 0; border-right: .24em solid var(--tone) }
+#bill .challenger:hover span { color: var(--gold) }
+#billControls { position: absolute; right: 9px; top: 9px; display:flex; gap:4px }
+#billControls button {
+  width: 32px; height: 32px; min-height: 0; padding: 0; background: #0b0916bb;
+  border-color:#ffffff52; border-radius:50%; font: bold 14px Arial;
+}
+#billControls #billNext { font-size: 25px }
+#billControls button:hover { color: var(--gold); border-color: currentColor }
+@media(max-width:700px) {
+  #bill .challenger { width: 31% }
+  #bill .challenger span { font-size: clamp(10px,2.4vw,14px); max-width: 94%; white-space: normal }
+  #bill canvas { left: 62%; height: 92%; top: 8% }
+  #bill .right canvas { left: 38% }
+  #billControls { right: 3px; top: 3px; gap: 2px }
+  #billControls button { width: 26px; height: 26px; font-size: 11px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #bill .challenger { animation: arrive .35s cubic-bezier(.2,.85,.3,1) }
+  #bill .right { --offset: 14% }
+  @keyframes arrive { from { translate: var(--offset,-14%) 0; opacity: .35 } }
+}

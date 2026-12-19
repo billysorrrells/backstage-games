@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comedy Combat • Backstage Games</title>
+<link rel="icon" href="/mic.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/accounts.css">
+<link rel="stylesheet" href="/bill.css">
+<link rel="stylesheet" href="/jukebox.css">
+<link rel="preload" href="/fonts/anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/banner.webp" as="image">
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="/" aria-label="Open the Backstage Games arcade"><img src="/mic.svg" alt="">BACKSTAGE<span>GAMES</span></a>
+  <button id="sound" aria-label="Toggle audio" title="Toggle audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+  <button id="soundtrack" aria-label="Soundtrack" title="Soundtrack" aria-haspopup="dialog" aria-controls="jukebox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="15" rx="3.5" ry="3"/></svg></button>
+  <button id="help"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 6q-1 4-6-2H8q-5 6-6 2l1-6q1-6 5-6zM6 11h5m-2.5-2.5v5M15 12h1m1-2h1"/></svg>Controls</button>
+  <button id="rankings" title="Leaderboard" aria-label="Leaderboard" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 2v5m-4 2h8M10 19h4"/></svg><span>Leaderboard</span></button>
+  <button id="account" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21v-1a8 6 0 0 1 16 0v1z"/></svg><span>Sign in</span></button>
+  <button class="exit" hidden>Leave</button>
+</nav></header>
+<main>
+<section id="select">
+  <div class="poster">
+    <div id="bill" aria-label="Featured fighters"></div>
+    <h1 aria-label="Comedy Combat"><span data-text="Comedy">Comedy</span> <strong data-text="Combat">Combat</strong></h1>
+    <p>1–4 players <i>★</i> Local &amp; online</p>
+    <div id="billControls">
+      <button id="billPause" aria-label="Pause featured fighters"></button>
+      <button id="billNext" aria-label="Next featured fighters">›</button>
+    </div>
+  </div>
+  <div class="setup wrap">
+    <div class="choose" id="choose">
+      <div class="sectionTitle">
+        <h2>Pick your fighter</h2>
+        <span id="count" role="status"></span>
+        <div class="searchBox">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" aria-label="Search fighters or moves" placeholder="Fighter or move" autocomplete="off" aria-controls="cards" aria-keyshortcuts="/">
+          <kbd>/</kbd>
+        </div>
+        <button id="random" title="Random fighter"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 6 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 4-3m4-6q2-3 5-3h3m-4-4 4 4-4 4"/></svg>Random</button>
+      </div>
+      <p class="gridHint">Tap a portrait to watch the special. Tap a name to pick.</p>
+      <div class="grid" id="cards" role="group" aria-label="Fighters"></div>
+      <p id="noResults" hidden>No matching fighters. <button type="button">Clear search</button></p>
+    </div>
+    <aside id="config">
+      <div id="profile"></div>
+      <button class="quickFight" id="quick" title="Start a one-on-one fight against a normal CPU" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 1 2 14h8l-2 9 14-14h-9l3-8Z"/></svg>
+        <strong>Quick fight</strong><span>1 vs CPU</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 4 7 8-7 8m9-16 7 8-7 8"/></svg>
+      </button>
+      <form id="setup">
+        <div class="switch" id="tabs"><button type="button" data-tab="create">Host game</button><button type="button" data-tab="join">Join game</button></div>
+        <div id="playerName">
+          <label for="alias">Your name</label>
+          <button id="playerStatus" type="button" aria-haspopup="dialog">Guest · Sign in to rank</button>
+          <input id="alias" placeholder="Player 1" maxlength="22" autocomplete="nickname">
+        </div>
+        <div id="hostOptions">
+          <div class="options">
+            <label>Mode<select id="mode"><option value="ffa">Free-for-all</option><option value="teams">Teams</option></select></label>
+            <label>Seats<select id="slots"><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select></label>
+          </div>
+          <label class="roundChoice">Rounds<select id="bestOf"></select></label>
+          <div id="preview"></div>
+        </div>
+        <label id="joinOptions" hidden>Room code<input id="code" placeholder="ABCDE" autocomplete="off" maxlength="5" minlength="5"></label>
+        <button id="submit" type="submit" disabled>Create room</button>
+        <p id="hint">Play solo against CPUs or invite friends.</p>
+      </form>
+    </aside>
+  </div>
+  <div id="mobileActions" hidden>
+    <button id="mobileNext" type="button">Set up</button>
+    <button id="mobileQuick" class="quickFight" type="button" aria-label="Quick fight against CPU"><strong>Quick fight</strong></button>
+  </div>
+</section>
+<section id="lobby" hidden class="wrap">
+  <div class="roomHead"><div><small id="roomMode"></small><h2>Fight lobby</h2></div><button id="invite">Copy invite <b></b></button></div>
+  <div id="seats"></div>
+  <label class="roundChoice">Rounds<select id="lobbyBestOf"></select></label>
+  <div id="venue"></div>
+  <div class="ready"><button id="local">+ Local player</button><button class="primary" id="start">Start fight</button></div>
+  <p id="lobbyHint"></p>
+</section>
+<section id="fight" hidden>
+  <div class="ring">
+    <canvas id="game" width="1280" height="720" aria-label="Live street fight"></canvas>
+    <div id="roundStatus" class="roundStatus" role="status"></div>
+    <div id="touch">
+      <div><button data-input="left" aria-label="Left">◀</button><button data-input="right" aria-label="Right">▶</button></div>
+      <div><button data-input="jump">Jump</button><button data-input="block">Block</button><button data-input="attack">Punch</button><button data-input="kick">Kick</button><button data-input="special" aria-label="Special">★</button></div>
+    </div>
+    <div id="result" hidden><small>Match result</small><h2></h2><div><button id="again" class="primary">Rematch</button><button id="back">Lobby</button></div><p></p></div>
+  </div>
+  <div id="keyGuide"></div>
+</section>
+</main>
+<dialog id="instructions">
+  <button aria-label="Close" class="close">×</button><h2>Controls</h2>
+  <p>Win two rounds by default. Knock out the other side or lead on total health after 90 seconds. Everyone starts each round with 250 HP. Tied rounds award no wins. A single-round match can end in a draw.</p>
+  <table><thead><tr><th>Action</th><th>Player 1</th><th>Local 2</th><th>Gamepad</th></tr></thead>
+  <tbody>
+  <tr><td>Move</td><td>← / →</td><td>A / D</td><td>Stick / D-pad</td></tr>
+  <tr><td>Jump</td><td>↑</td><td>W</td><td>A</td></tr>
+  <tr><td>Block</td><td>↓</td><td>S</td><td>B</td></tr>
+  <tr><td>Punch</td><td>Space</td><td>F</td><td>X</td></tr>
+  <tr><td>Kick</td><td>V</td><td>G</td><td>RB</td></tr>
+  <tr><td>Special</td><td>B</td><td>H</td><td>Y</td></tr>
+  </tbody></table>
+  <button id="customize" aria-haspopup="dialog">Sign in to customize keys</button>
+  <p>Press jump again in the air for a double jump. Steer past a corner trap, or punch and kick in midair.</p>
+  <p>Double-tap left or right to dash. Hold block for less damage or block just before contact for a perfect guard and bonus energy.</p>
+  <p>Land a punch, tap kick as it connects, then special as the kick lands. Clean hits charge your meter. Specials cost 40.</p>
+  <p>Each device starts with its own Player 1 controls. Gamepads follow local seat order. Use extra controllers for local players 3 and 4. On touchscreens, play in landscape.</p>
+</dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <button aria-label="Close" class="close">×</button>
+  <h2 id="pickerTitle">Choose a fighter</h2>
+  <input id="pickerSearch" type="search" aria-label="Search fighters or moves" placeholder="Search fighters or moves" autocomplete="off">
+  <p class="gridHint">Tap a portrait to watch the special. Tap a name to pick.</p>
+  <p id="pickerEmpty" role="status" hidden>No matching fighters.</p>
+  <div class="grid" role="group" aria-label="Fighters"></div>
+</dialog>
+<dialog id="showcase" aria-label="Fighter preview">
+  <button aria-label="Close" class="close">×</button>
+  <h2></h2>
+  <canvas width="1280" height="720"></canvas>
+  <div class="moveRow"><button aria-label="Previous fighter">‹</button><strong></strong><button aria-label="Next fighter">›</button></div>
+  <p></p><div class="moveKeys"><kbd>B</kbd> Special <span>40 energy</span></div><p class="hook"></p>
+  <button id="pickThis" class="primary">Choose fighter</button>
+  <button id="suggestMove" aria-haspopup="dialog">Suggest a move</button>
+</dialog>
+<!-- shared dialogs -->
+<dialog id="jukebox" aria-labelledby="jukeboxTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="jukeboxTitle">Soundtrack</h2>
+  <div class="jukeboxBody">
+    <section id="deck" aria-label="Music player">
+      <div class="songHead" aria-live="polite">
+        <div class="sleeve" aria-hidden="true"><img id="songCover" alt=""></div>
+        <div class="songCredit">
+          <small id="songKind"></small>
+          <h3 id="songTitle"></h3>
+          <span id="songArtist"></span>
+        </div>
+      </div>
+      <div class="songProgress">
+        <span id="songPosition">0:00</span>
+        <input type="range" id="songSeek" aria-label="Track position" min="0" max="1" step="0.1" value="0" disabled>
+        <span id="songDuration">–:––</span>
+      </div>
+      <div class="songControls">
+        <button id="songPrev" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h3v18H4zM20 3 7 12l13 9z"/></svg></button>
+        <button id="songPlay" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="songStart" d="M6 2v20l16-10z"/><path class="songPause" d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg></button>
+        <button id="songNext" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h3v18h-3zM4 3l13 9-13 9z"/></svg></button>
+      </div>
+      <div class="songVolume">
+        <label for="musicVolume">Music</label>
+        <input id="musicVolume" type="range" min="0" max="100" step="1" value="0" aria-label="Music volume">
+        <output for="musicVolume" id="volumeReadout"></output>
+      </div>
+      <div class="songVolume">
+        <label for="effectsVolume">Effects</label>
+        <input id="effectsVolume" type="range" min="0" max="100" step="1" value="0" aria-label="Effects volume">
+        <output for="effectsVolume" id="effectsReadout"></output>
+      </div>
+      <button id="musicMuted" hidden>Audio muted · Turn sound on</button>
+      <p id="musicNotice" role="status"></p>
+      <details id="lyrics"><summary>Lyrics</summary><p tabindex="0"></p></details>
+    </section>
+    <section class="songBrowser" aria-label="Track library">
+      <div class="switch" role="group" aria-label="Track type">
+        <button data-songs="all" aria-pressed="true" class="active">All</button>
+        <button data-songs="win" aria-pressed="false">Victory</button>
+        <button data-songs="fight" aria-pressed="false">Stages</button>
+        <button data-songs="arcade" aria-pressed="false">Arcade</button>
+      </div>
+      <input type="search" id="songSearch" placeholder="Search fighters, stages or songs" aria-label="Search fighters, stages or songs" autocomplete="off">
+      <div id="songList" role="group" aria-label="Songs"></div>
+      <p id="songEmpty" role="status" hidden>No tracks found. Try a different search.</p>
+    </section>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/accounts.js"></script>
+<script type="module" src="/app.js"></script>
+<script type="module" src="/jukebox.js"></script>
+</body></html>

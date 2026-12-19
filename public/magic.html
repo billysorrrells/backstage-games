@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sign in • Backstage Games</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{display:grid;place-items:center;min-height:100dvh;background:linear-gradient(#0b0915a0,#0b0915ef),url(/banner.webp) center/cover}
+main{width:min(420px,90%);padding:32px;text-align:center;background:#13111df5;border:1px solid var(--edge);border-top:4px solid var(--gold);border-radius:8px}
+h1{font-size:clamp(28px,6vw,43px);transform:skew(-8deg)}strong,a{color:var(--gold);font-weight:400}
+p{margin:22px auto;color:#ede8f1}button{width:100%;margin-bottom:22px}
+</style>
+</head>
+<body><main>
+<h1>Backstage <strong>Games</strong></h1>
+<p id="status" role="status">Confirm your sign-in on this device. This link can only be used once.</p>
+<button class="primary">Sign in and play</button>
+<a href="/combat">Continue as guest</a>
+</main><script type="module" src="/magic.js"></script></body>
+</html>

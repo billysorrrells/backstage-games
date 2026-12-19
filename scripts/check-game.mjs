@@ -1,0 +1,200 @@
+import { chromium } from 'playwright-core'
+import { createGameServer } from '../server.mjs'
+import {readFileSync,mkdirSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const roster=JSON.parse(readFileSync('roster.json','utf8'))
+const output=process.argv[2]||'.cache'
+mkdirSync(output,{recursive:true})
+const errors=[]
+const {http,rooms,sockets}=createGameServer(roster)
+await new Promise(resolve=>http.listen(0,'127.0.0.1',resolve))
+const origin='http://127.0.0.1:'+http.address().port
+let browser
+try {
+  browser=await chromium.launch({headless:true})
+  async function open(width,height,room=''){
+    const p=await browser.newPage({viewport:{width,height},hasTouch:width<600})
+    p.setDefaultTimeout(6000)
+    p.on('pageerror',e=>{errors.push(e.message);if(errors.length===1)console.error(e)})
+    p.on('response',r=>{if(!r.ok())errors.push(r.url())})
+    await p.goto(origin+'/combat'+room)
+    await p.waitForSelector('.card')
+    await p.evaluate(()=>document.fonts.ready)
+    await p.waitForFunction(()=>Array.from(document.images).every(i=>i.complete))
+    assert.equal(await p.locator('#cards .card').count(),roster.length)
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+    return p
+  }
+  const p=await open(1440,950)
+  await p.screenshot({path:output+'/selection.jpg',quality:92})
+  const mobile=await open(390,844)
+  await mobile.screenshot({path:output+'/mobile.jpg',quality:90})
+  const pick=await mobile.locator('#cards .active').getAttribute('data-fighter')
+  await mobile.tap('#cards [data-fighter="dan-soder"]')
+  assert.equal(await mobile.textContent('#showcase h2'),'Dan Soder')
+  await mobile.tap('#showcase [aria-label="Next fighter"]')
+  await mobile.tap('#showcase .close')
+  assert.equal(await mobile.locator('#cards .active').getAttribute('data-fighter'),pick)
+  await mobile.click('#mobileNext')
+  await mobile.waitForTimeout(450)
+  await mobile.screenshot({path:output+'/setup.jpg',quality:90})
+  await mobile.close()
+  await p.click('#cards [data-fighter="joe-derosa"]')
+  await p.waitForSelector('#showcase')
+  await p.waitForTimeout(1280)
+  await p.screenshot({path:output+'/demo.jpg',quality:90})
+  await p.click('#pickThis')
+  assert.equal(await p.locator('#cards .active').getAttribute('data-fighter'),'joe-derosa')
+  await p.click('#preview [aria-label="Next stage"]')
+  await p.selectOption('#slots','4')
+  await p.selectOption('#mode','teams')
+  assert.equal(await p.inputValue('#bestOf'),'3')
+  await p.selectOption('#bestOf','5')
+  await p.fill('#alias','Headliner')
+  await p.click('#submit')
+  await p.waitForSelector('#seats .seat')
+  const code=await p.textContent('#invite b')
+  const room=rooms.get(code)
+  const cpu=room.players[1]
+  assert.equal(room.bestOf,5)
+  await p.selectOption('#lobbyBestOf','1')
+  await p.click('#seats .portrait')
+  assert.equal(await p.textContent('#pickThis'),'Back to lobby')
+  await p.click('#pickThis')
+  const alternate=roster.find(f=>f.id!==cpu.fighter)
+  await p.getByLabel('Change fighter for CPU 2').click()
+  await p.click('#picker [data-fighter="'+alternate.id+'"]')
+  await p.click('#pickThis')
+  await p.getByLabel('Difficulty for CPU 2').selectOption('hard')
+  await p.waitForFunction(()=>document.querySelector('.seat select')?.value==='hard')
+  await p.getByLabel('Difficulty for CPU 3').selectOption('easy')
+  async function until(condition) {
+    for(let i=0;i<260&&!condition();i++)await p.waitForTimeout(15)
+    assert.ok(condition(),String(condition))
+  }
+  await until(()=>cpu.fighter===alternate.id&&cpu.difficulty==='hard'&&room.players[2].difficulty==='easy')
+  await p.screenshot({path:output+'/cpu.jpg',quality:90})
+  await p.click('#local')
+  await p.waitForSelector('#seats .mine:nth-child(2)')
+  await p.click('#start')
+  await p.waitForSelector('#game')
+  await until(()=>room.introTicks===0)
+  await p.keyboard.down('s')
+  await until(()=>room.players[1].action==='block')
+  await p.keyboard.up('s')
+  await until(()=>room.players[1].action!=='block')
+  await p.keyboard.press('g')
+  await until(()=>room.players[1].action==='kick')
+  // Simulate the standard gamepad's right bumper independently of Local 2.
+  await p.evaluate(()=>Object.defineProperty(navigator,'getGamepads',{
+    configurable:true, value:()=>[{buttons:{5:{pressed:true}},axes:[0]}]
+  }))
+  await until(()=>room.players[0].action==='kick')
+  await p.evaluate(()=>{delete navigator.getGamepads})
+  room.tick=5399
+  await p.click('#back')
+  await p.selectOption('#lobbyBestOf','3')
+  await p.click('.seatActions button:text("Remove")')
+  await until(()=>room.players[1].bot)
+  assert.equal(room.players[2].difficulty,'easy')
+  const others=await Promise.all([0,1,2].map(async i=>{
+    const q=await open(i?940:390,i?720:844,'?room='+code)
+    await q.click('#cards [data-fighter="'+roster[i===2?3:i].id+'"] + .chooseName')
+    await q.fill('#alias','Guest '+(i+1))
+    await q.click('#submit')
+    await q.waitForSelector('#seats .seat')
+    return q
+  }))
+  assert.equal(room.stage,'store')
+  assert.equal(room.bestOf,3)
+  assert.ok(await others[0].isDisabled('#lobbyBestOf'))
+  assert.equal(await others[0].inputValue('#lobbyBestOf'),'3')
+  assert.equal(room.players.filter(f=>!f.bot).length,4)
+  // Independent browsers can finish joining in any order.
+  const touchPlayer=room.players.find(player=>player.name==='Guest 1')
+  assert.ok(touchPlayer)
+  await p.screenshot({path:output+'/lobby.jpg',quality:90})
+  await p.click('#start')
+  await Promise.all([p,...others].map(pg=>pg.waitForSelector('#game')))
+  await until(()=>room.introTicks===0)
+  await others[0].setViewportSize({width:844,height:390})
+  await others[0].screenshot({path:output+'/touch.jpg',quality:90})
+  await others[0].tap('[data-input="jump"]')
+  await until(()=>touchPlayer.y<450)
+  await others[0].tap('[data-input="jump"]')
+  await until(()=>touchPlayer.y<380)
+  await Promise.all([p,others[1],others[2]].map(pg=>pg.keyboard.press('b')))
+  await until(()=>room.players.every(player=>player===touchPlayer||player.energy<40))
+  await p.waitForTimeout(340)
+  await p.screenshot({path:output+'/game.jpg',quality:94})
+  for(const player of room.players) if(player.team===1) player.hp=0
+  await until(()=>room.phase==='between')
+  await p.waitForTimeout(500)
+  assert.ok(await p.isHidden('#result'))
+  await p.screenshot({path:output+'/round-win.jpg',quality:90})
+  await until(()=>room.round===2)
+  await p.waitForTimeout(500)
+  await p.screenshot({path:output+'/round-two.jpg',quality:90})
+  for(const pg of [p,...others]) assert.match(await pg.innerText('#roundStatus'),/Round 2/)
+  await until(()=>room.introTicks===0)
+  for(const player of room.players) if(player.team===1) player.hp=0
+  await p.waitForSelector('#result')
+  assert.match(await p.innerText('#result small'),/Team 1 · 2/i)
+  await p.click('#again')
+  await p.waitForSelector('#result',{state:'hidden'})
+  await until(()=>room.introTicks===0)
+  const first=room.players[0]
+  const start=first.x
+  await p.keyboard.down('ArrowRight')
+  await until(()=>first.x>start)
+  await p.keyboard.up('ArrowRight')
+  await p.keyboard.down('ArrowLeft')
+  await until(()=>first.x<=start)
+  await p.keyboard.up('ArrowLeft')
+  await p.keyboard.down('ArrowDown')
+  await until(()=>first.action==='block')
+  await p.keyboard.up('ArrowDown')
+  await until(()=>first.action==='idle')
+  await p.keyboard.press('ArrowUp')
+  await until(()=>first.y<600)
+  await until(()=>first.y===600)
+  await p.keyboard.press('Space')
+  await until(()=>first.action==='attack')
+  await until(()=>first.action==='idle')
+  await p.keyboard.press('v')
+  await others[0].tap('[data-input="kick"]')
+  await until(()=>first.action==='kick'&&touchPlayer.action==='kick')
+  await p.waitForTimeout(160)
+  await p.screenshot({path:output+'/kick.jpg',quality:90})
+  await p.evaluate(async()=>{
+    const {demonstrate,drawFighterPreview,loadPortrait}=await import('/arena.js')
+    const {drawStage}=await import('/stages.js')
+    const ctx=document.createElement('canvas').getContext('2d')
+    const draw=ctx.drawImage.bind(ctx)
+    const faces=[]
+    ctx.drawImage=(image,...args)=>{
+      if(image.src) faces.push(new URL(image.src).pathname)
+      draw(image,...args)
+    }
+    for(const f of await (await fetch('/roster.json')).json()){
+      await loadPortrait(f)
+      for(const direction of [1,-1]){
+        ctx.setTransform(direction,0,0,1,125,150)
+        for(const action of ['idle','run','jump','attack','kick','block','special','hit','ko']){
+          faces.length=0
+          drawFighterPreview(ctx,f,action,.4,.5)
+          if(faces.length!==1 || faces[0]!==f.portrait) throw Error('Unexpected portrait for '+f.id+' '+action)
+        }
+      }
+      ctx.resetTransform()
+      for(const t of [.1,.8,1,1.15,1.8])demonstrate(ctx,f,t)
+    }
+    for(const id of ['store','creek','cellar','mothership','stand'])drawStage(ctx,id,1)
+  })
+  assert.deepEqual(errors.slice(0,10),[])
+  console.log('PASS — CPU settings, local players, simulated gamepad, 4 browser clients, team fight, keyboard, touch, stages, rematch, all poses and previews')
+} finally {
+  await browser?.close()
+  for(const s of sockets.clients)s.terminate()
+  http.close()
+}

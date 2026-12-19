@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Backstage Games · Arcade</title>
+<link rel="icon" href="/mic.svg">
+<link rel="modulepreload" href="/arcade/home.js">
+<link rel="modulepreload" href="/arcade/posters.js">
+<link rel="stylesheet" href="/arcade/style.css">
+<link rel="stylesheet" href="/accounts.css">
+<link rel="preload" href="/fonts/anton.woff2" as="font" crossorigin>
+</head>
+<body>
+<header><nav><a href="/" class="brand"><img src="/mic.svg" alt="">Backstage <em>Games</em></a>
+<a class="story" href="https://storywarz.win/" target="_blank" rel="noopener">Story Warz ↗</a>
+<a class="contribute" href="/contribute.html">Contribute</a>
+<button id="contactNav" aria-haspopup="dialog">Contact</button>
+<button id="sound" aria-pressed="false">Sound off</button>
+  <button id="rankings" title="Leaderboard" aria-label="Leaderboard" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 2v5m-4 2h8M10 19h4"/></svg><span>Leaderboard</span></button>
+  <button id="account" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21v-1a8 6 0 0 1 16 0v1z"/></svg><span>Sign in</span></button>
+<button id="exit" hidden>Leave room</button>
+</nav></header>
+<main>
+<section id="library">
+<div class="top">
+<h1>THE <em>ARCADE</em></h1>
+<form id="join"><label for="code">Got a room?</label><input id="code" autocomplete="off" maxlength="5" required placeholder="CODE" aria-label="Room code"><button class="primary">Join</button></form>
+</div>
+<div id="features"></div>
+<div class="top"><h2>Short sets <span class="tourNote">(mini games from Headliner Tour)</span></h2><button id="surprise">Random game ↗</button></div>
+<div id="minis"></div>
+</section>
+<section id="setup" hidden>
+<button id="back">‹ All games</button>
+<div class="columns">
+<article><div id="shot"></div><h1 id="title"></h1><p id="description"></p><div id="instructions"></div></article>
+<aside>
+<h2 id="lineup">Pick your comic</h2>
+<div id="myCard"></div>
+<label id="countLabel">Seats <select id="count"></select></label>
+<div id="room" hidden><label>Room <strong id="roomCode"></strong></label><button id="invite">Copy invite</button></div>
+<div id="seats"></div>
+<button id="action" class="primary"></button>
+<p id="hint"></p>
+</aside>
+</div>
+</section>
+<section id="play" hidden>
+<div id="monitor">
+<canvas id="field" width="1280" height="720" aria-label="Game board"></canvas>
+<div id="overlay" hidden></div>
+<div id="touch">
+<div class="pad"><button data-mask="4">▲</button><button data-mask="1">◀</button><button data-mask="8">▼</button><button data-mask="2">▶</button></div>
+<div class="keys"><button data-mask="16">A</button><button data-mask="32">B</button><button data-mask="64">C</button></div>
+</div>
+</div>
+<div class="tools"><div id="keys"></div><button id="full">Fullscreen</button><button id="reset">End game</button></div>
+</section>
+</main>
+<!-- shared dialogs -->
+<dialog id="picker"><div><h2>Choose a comic</h2><button id="close">Close</button></div>
+<input type="search" id="search" aria-label="Search comics" placeholder="Search the roster"><div id="faces"></div></dialog>
+<p id="notice" role="status" hidden></p>
+<script type="module" async src="/arcade/home.js"></script>
+<script type="module" src="/accounts.js"></script>
+<script type="module" src="/arcade/app.js"></script>
+</body></html>

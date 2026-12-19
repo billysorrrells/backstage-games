@@ -1,0 +1,31 @@
+name: New game
+description: "Describe one round, who can play and what it takes to win."
+title: "[New game] "
+labels: ["game"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [check existing ideas](https://github.com/dSaulJameson/backstage-games/issues) first. Everything posted here is public.
+        Email Saul@execution.associates for private requests, security issues or rights concerns.
+  - type: input
+    id: name
+    attributes:
+      label: "Working title and player count"
+      description: "Solo, co-op, teams or free-for-all?"
+    validations:
+      required: true
+  - type: textarea
+    id: loop
+    attributes:
+      label: "How does one round work?"
+      description: "How do players move, interact, score and win?"
+    validations:
+      required: true
+  - type: textarea
+    id: roster
+    attributes:
+      label: "What do the comics do?"
+      description: "Explain how the roster fits and what the controls would be."
+    validations:
+      required: false

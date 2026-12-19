@@ -1,0 +1,167 @@
+import {ink,white,red,colors,gold,project,shape,oval,star,rect,glow,unit,text,pi,grad} from './art.js'
+import {backdrop,front} from './venue.js'
+import {wrestle} from './wrestler.js'
+
+const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
+function spotlight(c,x,y,w,h,color){
+  c.save()
+  c.translate(x,y);c.scale(w,h)
+  glow(c,0,0,1,color)
+  c.restore()
+}
+
+function showtime(c,s,thrower,slam){
+  const t=s.t
+  const vignette=c.createRadialGradient(640,444,146,640,444,703)
+  vignette.addColorStop(0,'#30125100');vignette.addColorStop(1,'#100827c8')
+  rect(c,-10,95,1300,639,vignette)
+  for(const d of [-1,1]){
+    const x=640+d*393
+    const pool=640+d*(170+Math.sin(t*.85+d)*177)
+    const tint=d<0?'#fc396b':'#36d9ff'
+    shape(c,[x-12,107,x+12,107,pool+205,566,pool-205,566],grad(c,107,459,tint+'6a',tint+'19',tint+'08'))
+    spotlight(c,pool,545,294,105,tint+'71')
+    spotlight(c,x,112,203,41,tint+'bc')
+  }
+  if(!thrower&&!slam)return
+  const [x,y]=project(thrower?.x??slam.x,thrower?.z??slam.z)
+  const energy=thrower?Math.sin(unit(thrower.elapsed/.72)*pi):unit(1-slam.life/.48)
+  const tint=thrower?.finisher||slam?.word==='FINISHER!'?gold:colors[thrower?.index??slam.index]
+  c.save()
+  c.globalAlpha=energy
+  rect(c,0,100,1280,620,'#1406208c')
+  shape(c,[x-28,82,x+28,82,x+190,y,x-190,y],grad(c,82,y-82,tint+'e0',tint+'49',tint+'13'))
+  spotlight(c,x,y,281,82,tint+'e6')
+  spotlight(c,x,y-168,276,288,tint+'73')
+  if(!reduced?.matches){
+    for(let i=0;i<25;i++){
+      const a=i*2.39996,r=118+(i*97+t*260)%262
+      const u=Math.cos(a),v=Math.sin(a)
+      shape(c,[x+u*r,y-157+v*r,x+u*(r+154),y-157+v*(r+154),x+u*r+v*4,y-157+v*r-u*4],i%3?tint+'95':'#ffe0c7bd')
+    }
+    if(slam){
+      const k=slam.life/.48
+      oval(c,x,y,81+284*k,15+k*58,'#fffadb29',white,6*energy)
+      for(let i=0;i<17;i++){
+        star(c,x+Math.cos(i*3)*k*267,y-(71+(i*137)%104)*Math.sin(k*pi),3+i%4,i%3?tint:white)
+      }
+    }
+  }
+  c.restore()
+}
+
+function hud(g,s) {
+  const c=g.ctx
+  rect(c,0,0,1280,100,'#0b071be6')
+  const slots=Math.ceil(s.players.length/2),span=551/slots
+  for (const p of s.players){
+    const color=colors[p.index],right=p.index>=slots
+    const x=(right?715:14)+p.index%slots*span,w=span-9
+    shape(c,[x+9,9,x+w,9,x+w-9,91,x,91],ink,color,2)
+    shape(c,[x+9,9,x+70,9,x+59,90,x,90],color)
+    g.head(c,p.character,x+36,49,58,right?-1:1)
+    text(c,'P'+(p.index+1)+'   '+p.name.toUpperCase(),x+72,30,23,w-86,white,0,'left')
+    rect(c,x+71,47,w-91,15,'#3c3546')
+    rect(c,x+71,47,(w-91)*p.hp/100,15,color)
+    for(let i=1;i<5;i++)rect(c,x+71+(w-91)*i/5,47,2,15,ink)
+    rect(c,x+71,70,w-156,6,'#3c3546')
+    rect(c,x+71,70,(w-156)*p.hype/100,6,gold)
+    text(c,p.hype===100?'FINISHER':'HYPE',x+w-52,74,15,59,p.hype===100?gold:white)
+  }
+  shape(c,[578,6,702,6,687,88,640,103,593,88],ink,gold,3)
+  const left=Math.max(0,Math.ceil(100-s.t))
+  text(c,Math.floor(left/60)+':'+String(left%60).padStart(2,'0'),640,48,43,89,left<=10?red:white)
+}
+function impact(c,e){
+  const [x,y]=project(e.x,e.z)
+  const age=e.life
+  c.save();c.translate(x,y-76)
+  c.globalAlpha=unit(3-age*4)
+  if(e.style==='hit'&&age<.26){
+    c.save();c.globalAlpha=1-age/.26
+    const r=(e.word?142:72)*(1+age)
+    const burst=[]
+    for(let i=0;i<26;i++){
+      const a=pi*2*i/26
+      const rad=r*(i%2===0?.22:i%3===1?.7:1)
+      burst.push(Math.sin(a)*rad,Math.cos(a)*rad)
+    }
+    shape(c,burst,colors[e.index],ink,3)
+    c.scale(.73,.73);shape(c,burst,gold)
+    star(c,0,0,r*.58,white);c.restore()
+  }
+  if(e.word&&e.style!=='count'&&e.style!=='throw'){
+    c.translate(0,-104-age*57);c.rotate(-.084)
+    text(c,e.word.toUpperCase(),0,0,40+12*unit(1-age*9),280,e.style==='save'?white:gold,8)
+  }
+  c.restore()
+}
+function badge(c,p){
+  const [x,y]=project(p.x,p.z)
+  const held=p.action==='grabbed'
+  const cover=p.action==='down'&&p.elapsed>.17
+  if(p.action==='thrown'||p.action==='toss'||p.action==='pin'||p.action==='pinned')return
+  const top=y-(cover?97:217*(1+p.z*.00055))
+  const w=cover?55:held?61:24
+  c.save();c.translate(x,top)
+  shape(c,[-w,-16,w,-16,w-4,12,8,12,0,19,-8,12,-w-3,12],held?gold:colors[p.index],ink,3)
+  text(c,cover?'B   PIN P'+(p.index+1):held?(p.counter>0?'GRABBED':'C   REVERSE'):'P'+(p.index+1),0,-1,19,w*2-8,ink)
+  if(p.cool>0&&!held&&!cover){
+    rect(c,-22,-23,44,6,ink)
+    rect(c,-21,-22,42*(1-p.cool/4.4),4,gold)
+  }
+  c.restore()
+}
+function count(c,p,s){
+  const q=s.players[p.other],x=s.players.filter(r=>r.action==='pin').length===1?640:p.index<s.players.find(r=>r!==p&&r.action==='pin').index?373:907
+  shape(c,[x-160,117,x+168,117,x+156,213,x-172,213],ink,colors[p.index],3)
+  text(c,'P'+(p.index+1)+' PIN',x-95,144,23,93,colors[p.index])
+  for(let i=0;i<3;i++)star(c,x-128+i*33,180,14,i<p.count?gold:'#534a66')
+  text(c,'P'+(q.index+1)+'   TAP  A  TO ESCAPE',x+53,148,20,180,white)
+  rect(c,x-35,172,177,13,'#3c384b')
+  rect(c,x-35,172,177*q.taps/q.needed,13,colors[q.index])
+  for(let j=1;j<q.needed;j++)rect(c,x-35+j*177/q.needed,172,1,13,ink)
+}
+export function draw(g,s){
+  const c=g.ctx,t=s.t
+  c.save()
+  const thump=s.effects.find(e=>e.style==='hit'&&e.life<.18)
+  const thrower=s.players.find(p=>p.action==='toss')
+  const slam=s.effects.find(e=>e.style==='hit'&&e.word&&e.life<.48)
+  // Move the ring under the broadcast overlay. Keep the outer ropes and
+  // bystanders in shot when a second pair of wrestlers is still playing.
+  if(thrower&&!reduced?.matches){
+    const [x,y]=project(thrower.x,thrower.z)
+    const amount=Math.sin(unit(thrower.elapsed/.72)*pi)**2
+    const zoom=1+amount*(s.players.length===2?.21:.077)
+    const pivotX=Math.min(905,Math.max(375,x)),pivotY=Math.min(481,Math.max(260,y-152))
+    c.translate(pivotX,pivotY);c.scale(zoom,zoom);c.translate(-pivotX,-pivotY)
+  }
+  if(thump&&!reduced?.matches){
+    const k=unit(1-thump.life/.18)*(thump.word?7:3)
+    c.translate(k*Math.sin(t*90),k*Math.cos(t*107))
+  }
+  backdrop(c,t)
+  showtime(c,s,thrower,slam)
+  for(const p of s.players){
+    const [x,y]=project(p.x,p.z)
+    spotlight(c,x,y,112,24,'#100920e3')
+    spotlight(c,x,y,85,31,colors[p.index]+'66')
+    oval(c,x,y,69,17,'#13092188',colors[p.index],3)
+    if(p.hype===100)glow(c,x,y-88,139,'#ffe15d73')
+  }
+  const layer=p=>p.z+(p.action==='pin'?1:p.action==='pinned'?-1:0)
+  for(const p of [...s.players].sort((a,b)=>layer(a)-layer(b)))wrestle(g,s,p)
+  front(c)
+  for (const p of s.players)badge(c,p)
+  for (const e of s.effects)impact(c,e)
+  c.restore()
+  hud(g,s)
+  for(const e of s.effects)if(e.style==='throw'&&e.life<.69){
+    const right=e.x>0
+    const x=right?958:322
+    shape(c,[x-152,106,x+158,106,x+146,150,x-160,150],ink,colors[e.index],3)
+    text(c,e.word.toUpperCase(),x,130,27,275,gold)
+  }
+  for(const p of s.players)if(p.action==='pin')count(c,p,s)
+}

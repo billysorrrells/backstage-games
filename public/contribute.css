@@ -1,0 +1,25 @@
+main{max-width:1050px;padding:clamp(18px,4vw,46px) 0 60px}
+main a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+main a:focus-visible{outline:3px solid white;outline-offset:4px}
+.invite{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#141126 44%,#542664 70%,#eb3945);border:1px solid #554367;border-radius:12px;padding:clamp(24px,4vw,50px)}
+.invite:before{content:"";position:absolute;inset:0 0 0 58%;z-index:-1;background:url(/cards/josie-marcellino.webp) center 6% / 86% auto no-repeat;transform:scaleX(-1)}
+.invite h1{font-size:clamp(42px,6.3vw,80px);transform:skew(-6deg)}
+.invite p{max-width:55%;margin:16px 0 24px}
+main p{line-height:1.35;color:#e6dfef}
+.source{display:inline-block;background:var(--gold);color:#181025;border-radius:5px;text-decoration:none;padding:12px 18px}
+.source:hover{background:#ffe485}
+.context{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:32px 0 16px}
+main h2{font-size:clamp(23px,3vw,30px)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px}
+.ideas a{border:1px solid var(--line);border-radius:9px;padding:22px;display:block;text-decoration:none;color:var(--milk);background:#19152a}
+.ideas a:hover,.ideas a:focus-visible{border-color:var(--gold);background:#262039}
+.ideas h3{font-size:24px}
+.ideas h3:after{content:"↗";float:right;color:var(--gold);font:22px/1 sans-serif}
+.ideas p,.privacy p{font-size:18px;margin:12px 0 0}
+.ideas .guide{background:#302255}
+.privacy{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+@media(max-width:720px){
+  .invite:before{inset:0 -10% 0 35%;background-size:cover;opacity:.32}
+  .invite p{max-width:85%;color:white;text-shadow:1px 2px 4px #070811}
+  .context a{font-size:16px}
+}

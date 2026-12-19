@@ -1,0 +1,31 @@
+name: Bug report
+description: "Tell us how to reproduce the problem and which device you were using."
+title: "[Bug report] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [check existing ideas](https://github.com/dSaulJameson/backstage-games/issues) first. Everything posted here is public.
+        Email Saul@execution.associates for private requests, security issues or rights concerns.
+  - type: input
+    id: area
+    attributes:
+      label: "Which game and device?"
+      description: "Browser, device, controls and play mode"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Start at the arcade. Leave out account information and active room codes."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Expected and actual results"
+      description: "What did you expect? What happened instead?"
+    validations:
+      required: true

@@ -1,0 +1,321 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createDuel,stepDuel} from '../public/combat2/duel.js'
+
+const roster=JSON.parse(readFileSync(new URL('../roster.json',import.meta.url)))
+const LEFT=1, RIGHT=2, JUMP=4, BLOCK=8, PUNCH=16, KICK=32, SPECIAL=64
+function advance(s,ticks,a=0,b=0){
+  for(let n=0;n<ticks;n++)stepDuel(s,[a,b])
+}
+function ready(distance=1.3,first='jay'){
+  const s=createDuel({first,cpu:false})
+  assert.equal(s.phase,'intro')
+  advance(s,180)
+  assert.equal(s.phase,'fight')
+  s.players[0].x=-distance/2
+  s.players[1].x=distance/2
+  return s
+}
+
+function fight(first,second,distance=1.3){
+  const s=createDuel({roster,first,second,cpu:false})
+  advance(s,180)
+  s.players[0].x=-distance/2
+  s.players[1].x=distance/2
+  return s
+}
+
+test('Every catalog pick survives a mirror match, executes its signature and carries into round two',()=>{
+  for(const f of roster){
+    const s=fight(f.id,f.id,f.id==='joe-rogan'?.96:1.3)
+    const [a,b]=s.players
+    assert.equal(a.id,f.id)
+    assert.equal(b.id,f.id)
+    assert.equal(a.kind,f.move.kind)
+    assert.equal(a.moveName,f.move.name)
+    stepDuel(s,[SPECIAL,a.kind==='counter'?PUNCH:0])
+    assert.equal(a.action,'special',f.id)
+    assert.ok(a.impact>0&&a.impact<a.duration&&a.reach>0,f.id)
+    advance(s,32+a.impact)
+    assert.ok(b.hp<250&&a.hp===250,f.id)
+    assert.ok(s.events.some(e=>e.type==='hit'&&e.move==='special'&&e.seat===0),f.id)
+    assert.equal(a.landed,true,f.id)
+    assert.equal(b.stunnedBy,a.kind==='stun'?a.id:null)
+    if(a.kind==='slam')assert.ok(b.vy>0,f.id)
+    if(a.kind==='counter')assert.ok(s.events.some(e=>e.type==='reverse'),f.id)
+    advance(s,80)
+    assert.equal(b.stunnedBy,null)
+    s.clock=1
+    stepDuel(s)
+    advance(s,165)
+    assert.equal(s.round,2)
+    assert.deepEqual(s.players.map(p=>[p.id,p.kind,p.moveName]),[a,b].map(p=>[p.id,p.kind,p.moveName]))
+  }
+})
+
+test('A linked kick can be jump cancelled into an air combo only on contact',()=>{
+  const s=fight('jay','luis',1.28)
+  const [a,b]=s.players
+  advance(s,8,PUNCH)
+  assert.equal(a.combo,1)
+  advance(s,17,KICK|JUMP)
+  assert.equal(a.combo,2)
+  assert.ok(s.events.some(e=>e.type==='launch'))
+  assert.ok(a.vy>8&&b.vy>8)
+  advance(s,10)
+  advance(s,8,PUNCH)
+  assert.ok(a.y>0&&b.y>0)
+  assert.equal(a.combo,3)
+  const block=fight('jay','luis',1.28)
+  advance(block,8,PUNCH)
+  advance(block,7,0,BLOCK) // opponent recovers from punch stun before the late link
+  advance(block,13,KICK|JUMP,BLOCK)
+  assert.equal(block.events.at(-1).type,'block')
+  assert.equal(block.players[0].vy,0)
+  assert.equal(block.players[1].vy,0)
+})
+
+test('Pocket Roundhouse is a low, point-blank launcher that can be stepped out of or jumped',()=>{
+  for(const [range,mask,damage] of [[1,0,60],[1.03,0,0],[.95,JUMP,0],[.95,RIGHT,0],[.95,BLOCK,4]]){
+    const s=fight('joe-rogan','luis',range)
+    stepDuel(s,[SPECIAL,mask])
+    advance(s,32+23,0,mask)
+    const [a,b]=s.players
+    assert.equal(250-b.hp,damage)
+    if(damage===60){
+      assert.ok(b.vy>9)
+      assert.ok(s.events.at(-1).y<.5)
+    }else if(!damage){
+      assert.equal(a.landed,false)
+      assert.ok(a.duration-a.frame>=30)
+    }
+  }
+})
+
+test('Special close-up pauses movement, timer, events and CPU thinking and preserves a quick jump',()=>{
+  const s=fight('jay','luis',4)
+  const [a,b]=s.players
+  assert.deepEqual([a.id,b.id],['big-jay-oakerson','luis-j-gomez'])
+  stepDuel(s,[SPECIAL])
+  assert.deepEqual(s.cinematic,{seat:0,age:0})
+  const {clock,age}=s
+  stepDuel(s,[0,JUMP])
+  advance(s,31)
+  assert.deepEqual(s.cinematic,{seat:0,age:32})
+  assert.equal(s.clock,clock)
+  assert.equal(s.age,age)
+  assert.equal(a.frame,0)
+  assert.equal(b.y,0)
+  assert.equal(s.events.at(-1).age,0)
+  const copy=JSON.parse(JSON.stringify(s))
+  stepDuel(s)
+  assert.equal(s.cinematic,null)
+  assert.equal(s.clock,clock-1)
+  assert.ok(b.y>0)
+  stepDuel(copy)
+  assert.deepEqual(s,copy)
+  copy.cpu=true
+  copy.think=7
+  copy.cinematic={seat:0,age:0}
+  advance(copy,32)
+  assert.equal(copy.think,7)
+})
+
+test('Launchers, low rushes, knockback, held counters and actual health transfer differ by comic',()=>{
+  const road=fight('dave-smith','luis',5)
+  stepDuel(road,[SPECIAL])
+  advance(road,32+road.players[0].impact)
+  assert.ok(road.players[1].vy>5)
+  const dog=fight('dan-soder','luis',5)
+  stepDuel(dog,[SPECIAL,JUMP])
+  advance(dog,32+dog.players[0].impact)
+  assert.equal(dog.players[1].hp,250)
+  const rush=fight('bert-kreischer','luis',4)
+  stepDuel(rush,[SPECIAL])
+  advance(rush,32+rush.players[0].impact)
+  assert.ok(rush.players[0].x>0)
+  assert.ok(rush.players[1].vx>=10)
+  const counter=fight('tim-butterly','luis')
+  stepDuel(counter,[SPECIAL])
+  advance(counter,90)
+  assert.equal(counter.players[1].hp,250)
+  const drain=fight('nate-marshall','luis')
+  drain.players[0].hp=245
+  stepDuel(drain,[SPECIAL])
+  advance(drain,32+drain.players[0].impact)
+  assert.equal(drain.players[0].hp,250)
+  assert.equal(drain.events.at(-1).type,'drain')
+  assert.equal(drain.events.at(-1).damage,5)
+  const stun=fight('shane-gillis','luis',4)
+  stepDuel(stun,[SPECIAL])
+  advance(stun,32+stun.players[0].impact)
+  assert.equal(stun.players[1].stunnedBy,'shane-gillis')
+  assert.ok(stun.players[1].duration>=45)
+})
+
+test('Duel swaps corners and resolves a timed counter, late guard and chip damage',()=>{
+  const s=ready(1.3,'luis')
+  const [a,b]=s.players
+  assert.deepEqual([a.id,b.id],['luis','jay'])
+  stepDuel(s,[PUNCH])
+  advance(s,6)
+  stepDuel(s,[0,BLOCK])
+  assert.equal(s.events.at(-1).type,'parry')
+  assert.equal(a.action,'hit')
+  assert.equal(b.hp,250)
+  assert.equal(b.energy,64)
+  advance(s,30,0,BLOCK)
+  stepDuel(s,[KICK,BLOCK])
+  advance(s,12,0,BLOCK)
+  assert.equal(s.events.at(-1).type,'block')
+  assert.equal(b.hp,249)
+})
+
+test('Duel hitstop captures short presses for a punch, kick and signature cancel',()=>{
+  for(const first of ['jay','luis']){
+    const s=ready(1.3,first)
+    const [a,b]=s.players
+    stepDuel(s,[PUNCH])
+    advance(s,7)
+    assert.equal(a.progress,7/22)
+    assert.equal(s.freeze,4)
+    stepDuel(s,[KICK])
+    advance(s,3)
+    assert.equal(a.progress,7/22)
+    advance(s,13)
+    assert.equal(a.action,'kick')
+    assert.equal(a.progress,.4)
+    assert.equal(a.combo,2)
+    stepDuel(s,[SPECIAL])
+    advance(s,6)
+    assert.equal(a.action,'special')
+    assert.equal(a.energy,32)
+    advance(s,32)
+    assert.equal(a.combo,first==='jay'?3:4)
+    assert.ok(b.hp<215)
+  }
+})
+
+test('Duel chain tip draws the target in, close impacts launch, misses recover and insufficient energy rejects',()=>{
+  const s=ready(4.5)
+  const [a,b]=s.players
+  stepDuel(s,[SPECIAL])
+  assert.equal(a.energy,10)
+  advance(s,19)
+  assert.equal(b.hp,250)
+  stepDuel(s)
+  assert.equal(s.events.at(-1).type,'pull')
+  assert.equal(a.progress,20/52)
+  advance(s,25)
+  assert.ok(b.x>a.x&&b.x-a.x<=1.09)
+  advance(s,44)
+  stepDuel(s,[SPECIAL])
+  assert.equal(a.action,'idle')
+  const close=ready()
+  stepDuel(close,[SPECIAL])
+  advance(close,31)
+  assert.ok(close.players[1].y>0)
+  assert.ok(close.players[1].x>.65)
+  const far=ready(4.7)
+  stepDuel(far,[SPECIAL])
+  advance(far,54)
+  assert.equal(far.players[1].hp,250)
+  assert.equal(far.players[0].action,'idle')
+})
+
+test('Duel fang connects twice with one charge and only on a confirmed opener',()=>{
+  const s=ready(4.3,'luis')
+  stepDuel(s,[SPECIAL])
+  advance(s,16)
+  assert.equal(s.players[1].hp,236)
+  assert.equal(s.players[0].progress,16/42)
+  advance(s,13)
+  assert.equal(s.events.at(-1).type,'fang')
+  assert.equal(s.players[0].progress,24/42)
+  assert.equal(s.players[0].combo,2)
+  assert.equal(s.players[1].hp,221)
+  const miss=ready(4.4,'luis')
+  stepDuel(miss,[SPECIAL])
+  advance(miss,30)
+  assert.equal(miss.players[1].hp,250)
+})
+
+test('Duel dashes, jumps over a corner trap, attacks midair and permits exactly two jumps',()=>{
+  const s=ready()
+  const [a,b]=s.players
+  a.x=-5;b.x=-4
+  stepDuel(s,[RIGHT])
+  stepDuel(s)
+  stepDuel(s,[RIGHT])
+  assert.equal(a.action,'dash')
+  advance(s,12)
+  advance(s,14,RIGHT|JUMP)
+  assert.ok(a.y>1)
+  stepDuel(s,[RIGHT|PUNCH])
+  assert.equal(a.action,'punch')
+  stepDuel(s,[RIGHT|JUMP])
+  assert.equal(a.jumps,2)
+  stepDuel(s,[RIGHT])
+  const vy=a.vy
+  stepDuel(s,[RIGHT|JUMP])
+  assert.ok(a.vy<vy)
+  assert.equal(a.jumps,2)
+  assert.equal(a.action,'punch')
+  advance(s,68,RIGHT)
+  assert.ok(a.x>b.x)
+  assert.equal(a.dir,-1)
+  assert.equal(a.y,0)
+  assert.equal(a.jumps,0)
+})
+
+test('Duel double KO trades fairly, a tied round awards no point, first to two wins',()=>{
+  const s=ready()
+  for(const p of s.players)p.hp=10
+  advance(s,8,PUNCH,PUNCH)
+  assert.equal(s.phase,'between')
+  assert.equal(s.winner,-1)
+  assert.deepEqual(s.players.map(p=>[p.hp,p.wins]),[[0,0],[0,0]])
+  advance(s,165+180)
+  assert.equal(s.round,2)
+  assert.equal(s.players[1].hp,250)
+  s.players[1].hp=1
+  s.clock=1
+  stepDuel(s)
+  assert.equal(s.winner,0)
+  assert.equal(s.events.at(-1).type,'timeout')
+  advance(s,165+180)
+  s.players[1].hp=10
+  advance(s,21,SPECIAL)
+  assert.equal(s.phase,'over')
+  assert.equal(s.winner,0)
+  assert.equal(s.players[0].wins,2)
+  assert.equal(s.players[1].action,'ko')
+  advance(s,45)
+  assert.equal(s.players[0].progress,1)
+  assert.ok(s.players[1].progress>0&&s.players[1].progress<1)
+  advance(s,23)
+  assert.equal(s.players[1].progress,1)
+  assert.equal(s.events.length,0)
+})
+
+test('Duel AI and inputs replay deterministically across a JSON checkpoint at each difficulty',()=>{
+  for(const difficulty of ['easy','normal','hard']){
+    const s=createDuel({seed:287,cpu:true,difficulty})
+    advance(s,245,LEFT)
+    const copy=JSON.parse(JSON.stringify(s))
+    const keys=[LEFT,RIGHT,BLOCK,JUMP,0,PUNCH,KICK,SPECIAL]
+    for(let tick=0;tick<2700;tick++){
+      const mask=keys[Math.floor(tick/13)%keys.length]
+      stepDuel(s,[mask,SPECIAL])
+      stepDuel(copy,[mask,0])
+      for(const p of s.players){
+        assert.ok(Math.abs(p.x)<=5&&p.y>=0&&p.y<3)
+        assert.ok(p.hp>=0&&p.hp<=250&&p.energy>=0&&p.energy<=100)
+        assert.ok(p.progress>=0&&p.progress<=1)
+      }
+    }
+    assert.ok(s.players[1].wins>0||s.players[0].hp<250)
+    assert.deepEqual(s,copy)
+  }
+})

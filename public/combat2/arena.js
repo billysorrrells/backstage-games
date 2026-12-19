@@ -1,0 +1,249 @@
+import * as T from './vendor/three.module.min.js'
+import {createFighter} from './rig.js'
+import {createSpecials} from './specials.js'
+
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const PI=Math.PI
+
+// Camera-relative club facade. The curb meets a real perspective ground plane.
+// Keep the horizon steady while the camera tracks the fight along the Strip.
+function club(scene,map){
+  const uniforms={art:{value:map},size:{value:new T.Vector2()},pan:{value:0},
+    zoom:{value:1},clock:{value:0},flash:{value:0},night:{value:0},strike:{value:new T.Vector2()},sweep:{value:0}}
+  const plane=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    uniforms,depthTest:false,depthWrite:false,
+    vertexShader:`varying vec2 screen;
+      void main(){screen=uv;gl_Position=vec4(position.xy,1.,1.);}`,
+    fragmentShader:`varying vec2 screen;
+      uniform sampler2D art; uniform float pan,zoom,clock,flash,night;
+      uniform vec2 size,strike;
+      uniform float sweep;
+      void main(){
+        vec2 p=screen;
+        p.x=(p.x-.5)*min(size.x/size.y/2.4*1.13,.925)/zoom+.5+pan;
+        // Same magnification across both axes for the people along the curb.
+        // Compress the roofline alone to keep the marquee inside the frame.
+        p.y=(p.y-.29)*1.13/zoom+.225+.17*smoothstep(.50,.81,screen.y);
+        p.y-=.085*smoothstep(.84,1.,screen.y);
+        vec2 d=p-.5;
+        vec3 rgb=texture2D(art,p).rgb;
+        float pulse=sin(clock*4.)*.04+.93;
+        float edge=dot(d,d);
+        float bulb=step(.46,rgb.r);
+        rgb*=mix(.59,pulse,bulb)*(.96-.82*edge);
+        float glow=sin(6.28*fract(clock*.16+p.x))*0.5+.5;
+        rgb+=vec3(.012,.046,.096)*pow(glow,3.)*(1.-smoothstep(0.,.54,abs(p.y-.38)));
+        // Light sources stay locked to the facade and spectators through pans.
+        vec2 lens=(p-vec2(.408,.414))*vec2(2.4,1.);
+        vec2 phone=(p-vec2(.593,.405))*vec2(2.4,1.);
+        float pop=exp(-55.*length(lens))*pow(max(0.,cos(clock*1.24-2.)),160.);
+        pop+=exp(-65.*length(phone))*pow(max(0.,cos(clock*1.71-4.)),160.);
+        rgb+=vec3(.56,.78,1.)*pop;
+        vec2 neon=(p-vec2(.74,.487))*vec2(2.4,1.);
+        vec2 sign=(p-vec2(.337,.837))*vec2(2.4,1.);
+        rgb+=vec3(1.,.015,.14)*.27*exp(-14.*length(neon))*(.96+.04*sin(15.*clock));
+        rgb+=vec3(1.,.49,.11)*.19*exp(-9.*length(sign));
+        rgb+=vec3(.035,.19,.48)*exp(-35.*abs(p.y-.245))*sweep;
+        rgb*=1.-night*.77;
+        vec2 contact=(screen-strike)*vec2(size.x/size.y,1.);
+        rgb+=flash*vec3(.92,.38,.09)*exp(-5.*length(contact));
+        rgb*=1.-.26*smoothstep(.35,.70,length(screen-.5));
+        gl_FragColor=vec4(rgb,1.);
+        #include <colorspace_fragment>
+      }`
+  }))
+  plane.frustumCulled=false
+  plane.renderOrder=-10
+  scene.add(plane)
+  return uniforms
+}
+
+function shadow(){
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=128
+  const c=canvas.getContext('2d')
+  const grad=c.createRadialGradient(64,64,0,64,64,64)
+  grad.addColorStop(0,'#03010b')
+  grad.addColorStop(.48,'#03010bcb')
+  grad.addColorStop(1,'#03010b00')
+  c.fillStyle=grad
+  c.fillRect(0,0,128,128)
+  const mesh=new T.Mesh(new T.PlaneGeometry(2.8,1.55), new T.MeshBasicMaterial({
+    map:new T.CanvasTexture(canvas), transparent:true,depthWrite:false
+  }))
+  mesh.rotation.x=-PI/2
+  mesh.renderOrder=-1
+  return mesh
+}
+function street(scene,uniforms){
+  // Wet tarmac, with the crowd and marquee reflected between puddles.
+  const ground=new T.Mesh(new T.PlaneGeometry(65,40),new T.ShaderMaterial({
+    uniforms,transparent:true,depthWrite:false,
+    vertexShader:`varying vec3 world;
+      void main(){vec4 pos=modelMatrix*vec4(position,1.);world=pos.xyz;gl_Position=projectionMatrix*viewMatrix*pos;}`,
+    fragmentShader:`uniform vec2 size,strike;uniform sampler2D art;uniform float pan,clock,night,flash,zoom,sweep; varying vec3 world;
+    float hash(vec2 p){return fract(sin(dot(p,vec2(37.32,45.17)))*4297.52);}
+    void main(){
+      vec2 q=gl_FragCoord.xy/size;
+      float x=(q.x-.5)*min(size.x/size.y/2.4*1.13,.925)/zoom+.5+pan;
+      float grit=hash(floor(world.xz*65.));
+      float streak=hash(floor(world.xz*vec2(7.,84.)));
+      float y=clamp((world.z+2.)*.045+.075,.01,.24);
+      vec3 road=texture2D(art,vec2(x+world.x*.006, .24-y)).rgb;
+      vec3 reflection=texture2D(art,vec2(x+.014*(streak-.5),.28+y*1.7)).rgb;
+      vec3 color=road*.67+reflection*(.06+.21*grit)*streak+vec3(.008,.009,.017)*grit;
+      color+=vec3(.94,.27,.031)*flash*exp(-13.*abs(strike.x-q.x))*(.08+.6*streak);
+      color+=vec3(.025,.12,.27)*sweep*(.06+grit*.35);
+      color+=vec3(.05,.044,.03)*(1.-smoothstep(.035,.049,abs(world.z-1.42)))*grit;
+      gl_FragColor=vec4(color*(1.-.55*night)+flash*.2,smoothstep(-3.7,-1.,world.z)*(1.-smoothstep(.17,.24,q.y)));
+      #include <colorspace_fragment>
+    }`
+  }))
+  ground.rotation.x=-PI/2
+  ground.position.y=-.014
+  ground.renderOrder=-3
+  scene.add(ground)
+}
+
+export async function setupArena(canvas){
+  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(20,16/9,.1,60)
+  const texture=await new T.TextureLoader().loadAsync('/combat2/store.webp')
+  let rigs=[],pair='',generation=0
+  texture.colorSpace=T.SRGBColorSpace
+  const uniforms=club(scene,texture)
+  street(scene,uniforms)
+  scene.add(new T.HemisphereLight(0xfff3e0,0x7760af,1.55))
+  function light(color,intensity,x,y,z){
+    const l=new T.DirectionalLight(color,intensity)
+    l.position.set(x,y,z)
+    scene.add(l)
+    return l
+  }
+  const key=light(0xffe4ca,1.86,3,6,5)
+  const blue=light(0x38baff,3,-5,3,-4)
+  const red=light(0xff4f35,3,5,3,-4)
+  const point=new T.Vector3()
+  const spark=new T.PointLight(0xffc458,0,6,1.7)
+  scene.add(spark)
+  const shadows=[shadow(),shadow()]
+  scene.add(...shadows)
+  const specials=createSpecials(scene)
+  const dust=new T.BufferGeometry()
+  const motes=Array.from({length:74},()=>[(Math.random()-.5)*17,Math.random()*6,Math.random()*3-1])
+  dust.setAttribute('position',new T.Float32BufferAttribute(motes.flat(),3))
+  const specks=new T.Points(dust,new T.PointsMaterial({color:0xffc888,opacity:.54,transparent:true,depthWrite:false,size:.041}))
+  scene.add(specks)
+  let cx=0, cy=1.56, height=4.8, last=0, w=0, h=0
+  function draw(state,time){
+    const width=canvas.clientWidth, view=canvas.clientHeight
+    if(!width||!view)return
+    if(w!==width||h!==view){
+      w=width;h=view
+      const dpr=Math.min(devicePixelRatio,1.6,Math.sqrt(2160000/(w*h)))
+      renderer.setSize(Math.round(w*dpr),Math.round(h*dpr),false)
+      renderer.getDrawingBufferSize(uniforms.size.value)
+      camera.aspect=w/h
+    }
+    const [a,b]=state.players
+    rigs.forEach((f,i)=>{
+      const p=state.players[i],s=shadows[i]
+      f.root.position.set(p.x,p.y,0)
+      f.update(p,time)
+      s.position.set(p.x,.014,0)
+      s.material.opacity=1/(1+p.y*.7)
+      s.scale.setScalar((p.id==='joe-rogan'?.42:1)*(1+p.y*.16))
+    })
+    specials(state,rigs,time)
+    const motion=!reduced.matches
+    const dt=clamp(time-last,0,.08)
+    last=time
+    const hit=state.events.findLast(e=>['hit','ko','parry'].includes(e.type)&&e.age<14)
+    const force=hit?Math.pow(1-hit.age/14,2)*(hit.move==='punch'?.58:1):0
+    const superMove=state.players.find(p=>p.action==='special')
+    const charge=superMove?Math.sin(Math.min(1,superMove.progress*1.65)*PI):0
+    const distance=Math.abs(a.x-b.x)
+    const rise=Math.max(a.y,b.y)
+    let focus=(a.x+b.x)/2
+    let framing=Math.max(4.34+rise*1.5,(distance+3.2)/camera.aspect)
+    let targetY=1.52+rise*.62
+    const tiny=p=>p.id==='joe-rogan'
+    if(tiny(a)&&tiny(b)){
+      framing=Math.max(2.21+rise,(distance+1.64)/camera.aspect)
+      targetY=.84+rise*.57
+    }
+    if(motion&&state.phase==='intro'&&state.age<146){
+      const u=state.age
+      focus=u<64?a.x:b.x
+      framing=3.47+Math.min(1,(u%64)/64)*.26
+      if(tiny(u<64?a:b)){framing=1.65;targetY=.63}
+      if(u>=120){const t=(u-120)/26;focus=b.x*(1-t)+(a.x+b.x)/2*t;framing+=(4.34-framing)*t;targetY+=(1.52-targetY)*t}
+    }else if(motion&&['over','between'].includes(state.phase)&&state.winner>=0&&state.age>30){
+      focus=state.players[state.winner].x
+      framing=3.83
+      if(tiny(state.players[state.winner])){framing=1.85;targetY=.61}
+    }
+    const star=motion&&state.cinematic&&state.players[state.cinematic.seat]
+    const beat=star?state.cinematic.age/32:0
+    if(star){
+      // A cut to the performer's side of the street leaves space for the title.
+      framing=2.2-.36*beat
+      focus=star.x+star.dir*Math.min(1.15,framing*camera.aspect*.22)
+      if(tiny(star)){framing=1.12-.14*beat;focus=star.x+star.dir*Math.min(.46,framing*camera.aspect*.24)}
+    }
+    const jumpCut=star||state.phase==='intro'&&(state.age<6||state.age>=64&&state.age<69)
+    const follow=jumpCut?1:1-Math.exp(-dt*11)
+    cx+=(focus-cx)*follow
+    height+=(framing-height)*(framing>height?Math.max(follow,.45):follow)
+    cy+=(targetY-cy)*Math.max(.35,follow)
+    if(star)cy=(tiny(star)?.58:1.83)+star.y
+    const shake=motion?force*.052:0
+    const heavy=hit?.move==='special'||hit?.type==='ko'
+    const frame=height*(motion?1-(heavy?.112:.035)*force-.048*charge:1)
+    camera.fov=2*Math.atan(frame/26)*180/PI
+    camera.position.set(cx+shake*Math.sin(time*136)+(star?star.dir*(1.4-beat):0),cy+(star?-.5:1.65)+shake*Math.cos(time*112),13)
+    camera.lookAt(cx,cy,0)
+    if(motion&&heavy)camera.rotateZ(force*.021*(hit.dir||1))
+    camera.updateProjectionMatrix()
+    if(hit){
+      camera.updateMatrixWorld()
+      point.set(hit.x,hit.y,0).project(camera)
+      uniforms.strike.value.set(.5+.5*point.x,.5+.5*point.y)
+    }
+    uniforms.pan.value=clamp(.062+cx*.019,-.099,.099)
+    uniforms.zoom.value=Math.max(1.16,1.22-(frame-4.4)*.04)
+    const sweep=motion?Math.pow(.5+.5*Math.sin(time*.84),6):0
+    uniforms.sweep.value=sweep
+    uniforms.night.value=star?.93:charge*.64
+    uniforms.flash.value=motion?force*(heavy?.86:.45):0
+    key.intensity=star?1.36:1.86
+    blue.intensity=3+1.46*sweep+charge*2
+    red.intensity=3+charge*2+force
+    uniforms.clock.value=motion?time:0
+    if(hit)spark.position.set(hit.x,hit.y,.9)
+    spark.intensity=motion?force*6:0
+    if(motion){
+      const v=dust.attributes.position
+      motes.forEach(([x,y,z],i)=>v.setXYZ(i,x+.27*Math.sin(time*.6+i),(y+time*(.15+.02*(i%7)))%6,z))
+      v.needsUpdate=true
+    }
+    renderer.render(scene,camera)
+  }
+  draw.prepare=async players=>{
+    const request=++generation,key=players.map(p=>p.id).join('/')
+    if(key===pair)return
+    const next=players.map(p=>createFighter(p.id))
+    const ready=await Promise.all(next.map(f=>f.ready))
+    if(request!==generation||!ready.every(Boolean)){
+      next.forEach(f=>f.dispose())
+      if(request===generation)throw Error('Fighter art unavailable')
+      return
+    }
+    for(const f of rigs){scene.remove(f.root);f.dispose()}
+    rigs=next
+    pair=key
+    for(const f of rigs)scene.add(f.root)
+  }
+  return draw
+}

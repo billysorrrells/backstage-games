@@ -1,0 +1,126 @@
+import {randomInt} from 'node:crypto'
+import {catalog} from './public/arcade/catalog.js'
+import {CPU,Session,supports} from './public/arcade/session.js'
+
+export function createArcade(roster,codeFor,send){
+  const rooms=new Map()
+  const ids=new Set(roster.map(f=>f.id))
+  function all(r,msg){
+    for(const seat of r.seats)if(seat.socket){
+      if(seat.socket.bufferedAmount>262144)seat.socket.terminate()
+      else send(seat.socket,msg)
+    }
+  }
+  function settings(r){
+    return {id:r.game.id,course:r.course,seats:r.seats.map(p=>({character:p.character,isBot:!p.socket,skill:p.skill}))}
+  }
+  function lobby(r){
+    const message={type:'lobby',code:r.code,...settings(r)}
+    r.seats.forEach((seat,me)=>{
+      if(seat.socket)send(seat.socket,{...message,me,host:seat.socket===r.host})
+    })
+  }
+  function attach(ws,r,seat,character){
+    ws.arcadeRoom=r
+    ws.player=seat
+    Object.assign(seat,{socket:ws,character,mask:0,taps:0})
+    r.host??=ws
+    lobby(r)
+  }
+  function leave(ws){
+    const r=ws.arcadeRoom
+    if(!r)return
+    ws.player.socket=null
+    ws.player=ws.arcadeRoom=null
+    if(r.host===ws)r.host=r.seats.find(p=>p.socket)?.socket
+    if(!r.host)return rooms.delete(r.code)
+    if(!r.session)lobby(r)
+    else all(r,{type:'handover',host:r.seats.findIndex(s=>s.socket===r.host)})
+  }
+  function handle(ws,m){
+    const fail=message=>send(ws,{type:'error',message})
+    if(!m||typeof m!=='object')return fail('Invalid request.')
+    let r=ws.arcadeRoom
+    if(!r){
+      if(!ids.has(m.character))return fail('Pick a comic.')
+      if(m.type==='create'){
+        const game=catalog.get(m.id)
+        if(!game||!supports(game,m.count))return fail('Invalid game or seat count.')
+        if(rooms.size>=64)return fail('Arcade is full. Try later.')
+        const seats=[]
+        for(let i=0;i<m.count;i++){
+          const available=roster.filter(f=>f.id!==m.character&&!seats.some(s=>s.character===f.id))
+          const pool=available.length?available:roster
+          seats.push({character:pool[randomInt(pool.length)].id,skill:.62,socket:null})
+        }
+        const course=game.courses?Object.keys(game.courses)[0]:undefined
+        r={game,code:codeFor(rooms),seats,course}
+        if(game.courses&&typeof m.course==='string'&&Object.hasOwn(game.courses,m.course))r.course=m.course
+        rooms.set(r.code,r)
+      }else if(m.type==='join'){
+        r=rooms.get(String(m.code).toUpperCase())
+        if(!r)return fail('No arcade room with that code.')
+        if(r.session)return fail('That game has already started.')
+      }else return fail('Create or join a room first.')
+      const seat=r.seats.find(p=>!p.socket)
+      if(!seat)return fail('Room full.')
+      const taken=r.seats.some(p=>p.socket&&p.character===m.character)
+      const character=taken?roster.find(f=>!r.seats.some(p=>p.character===f.id))?.id:null
+      return attach(ws,r,seat,character??m.character)
+    }
+    if(m.type==='leave')return leave(ws)
+    if(m.type==='input'){
+      if(r.session && Number.isInteger(m.value)&&m.value>=0&&m.value<CPU){
+        ws.player.taps|=m.value&~ws.player.mask&112
+        ws.player.mask=m.value
+      }
+      return
+    }
+    if(ws===r.host&&m.type==='reset'&&r.session){
+      r.session=null
+      return lobby(r)
+    }
+    if(r.session)return fail('Already playing.')
+    if(m.type==='pick'){
+      const seat=r.seats[m.seat]
+      if(!Number.isInteger(m.seat)||!seat||(seat!==ws.player&&(ws!==r.host||seat.socket)))return fail('Pick your own seat.')
+      if(ids.has(m.character))seat.character=m.character
+      if(!seat.socket&&[.25,.62,.92].includes(m.skill))seat.skill=m.skill
+      return lobby(r)
+    }
+    if(ws!==r.host)return fail('Host only.')
+    if(m.type==='course'){
+      if(!r.game.courses||typeof m.course!=='string'||!Object.hasOwn(r.game.courses,m.course))return fail('Invalid course.')
+      r.course=m.course
+      return lobby(r)
+    }
+    if(m.type==='start'){
+      const config={...settings(r),seed:randomInt(2**32)}
+      for(const p of r.seats)p.mask=p.taps=0
+      r.session=new Session(catalog,roster,config)
+      all(r,{type:'start',config})
+    }
+  }
+  function tick(){
+    for(const r of rooms.values()){
+      const run=r.session
+      if(!run||run.done)continue
+      try{
+        const masks=r.seats.map(p=>{
+          const m=p.socket?p.mask|p.taps:CPU
+          p.taps=0
+          return m
+        })
+        run.advance(masks)
+        all(r,masks)
+        if(run.done)all(r,{type:'finish',ranking:run.state.ranking})
+      }catch(error){
+        console.error('Arcade round aborted',r.game.id,error)
+        r.session=null
+        lobby(r)
+        all(r,{type:'error',message:'Round interrupted. Try again.'})
+      }
+    }
+  }
+  return {rooms,handle,leave,tick}
+}

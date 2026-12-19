@@ -1,0 +1,31 @@
+name: Game update
+description: "Suggest a feature, a balance adjustment or a better way to use the controls."
+title: "[Game update] "
+labels: ["improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [check existing ideas](https://github.com/dSaulJameson/backstage-games/issues) first. Everything posted here is public.
+        Email Saul@execution.associates for private requests, security issues or rights concerns.
+  - type: input
+    id: area
+    attributes:
+      label: "What part of the arcade?"
+      description: "Name a game, menu or other feature."
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: "What would you improve?"
+      description: "Describe the current experience and how the change would help."
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: "How would we tell it works?"
+      description: "Give a concrete example or acceptance test."
+    validations:
+      required: false

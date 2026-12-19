@@ -1,0 +1,17 @@
+node_modules/
+.cache/
+.env*
+*.log
+*.key
+*.pem
+assets/
+public/announcer/
+public/music/
+public/tracks.js
+public/fighters/
+public/poses/
+public/cards/
+public/banner.webp
+public/stages/
+public/combat2/*.webp
+.DS_Store

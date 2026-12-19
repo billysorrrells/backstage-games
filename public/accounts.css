@@ -1,0 +1,142 @@
+/* Keep the match navigation focused on controls and leaving the room. */
+#feedback { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; padding:20px 12px 40px; border-top:1px solid #ffffff1f }
+body:has(#select[hidden],#library[hidden]) #feedback { display:none }
+#feedback a,#contactPanel a { color:var(--gold); text-decoration:underline; overflow-wrap:anywhere }
+#feedback a { font:16px Arial,sans-serif }
+#suggestMove { margin-top:8px; width:100%; color:var(--gold) }
+#contactPanel { width:min(480px,94vw) }
+#contactForm { display:grid; gap:14px; margin-top:18px }
+#contactForm textarea { width:100%; min-width:0; padding:10px; border-radius:5px; border:1px solid var(--edge); background:#221f2e; color:var(--paper); font:16px/1.35 Arial,sans-serif; resize:vertical }
+#contactStatus:empty { display:none }
+#contactStatus { color:var(--gold) }
+#rankGame { margin:0 0 14px }
+@media(max-width:760px){body:has(#select) #feedback { padding-bottom:110px }}
+body:has(#select[hidden]) :is(#account,#rankings) { display: none }
+#rankings svg, #playerStatus, #rankLogin { color: var(--gold) }
+#account {
+  min-width: 0;
+  background: var(--gold);
+  color: var(--ink);
+  border-color: #ffdb66;
+}
+#account:hover { background: #ffe170 }
+#account svg { flex-shrink: 0 }
+#account span {
+  max-width: clamp(75px, 13vw, 180px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#playerName {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  row-gap: 4px;
+}
+#playerStatus {
+  justify-self: end;
+  background: transparent;
+  padding: 0;
+  min-height: 25px;
+  border: 0;
+  font-size: 14px;
+}
+#playerStatus:hover { color: var(--paper); text-decoration: underline }
+#alias { grid-column: 1 / -1 }
+#alias:read-only { background-color: #252430; color: var(--gold) }
+
+#accountPanel { width: min(460px, 94vw) }
+:is(#accountPanel,#leaderboard) .close { z-index: 1 }
+#credentials, #accountFields { display: grid; gap: 15px }
+#credentials .switch { grid-template-columns: .8fr 1.4fr 1fr }
+#credentials .switch button { letter-spacing: .01em }
+#optionalTag { color: var(--muted); font-size: 13px; font-style: normal; margin-left: 5px }
+#linkSent {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  background: radial-gradient(ellipse at 50% -10%,#ffcb3226,transparent 65%),#100f17;
+  text-align: center;
+  padding: 22px 15px 16px;
+  border-radius: 6px;
+}
+#linkSent svg { width: 35px; fill: none; stroke: var(--gold); stroke-width: 2 }
+#linkSent h3 { color: var(--gold); transform: skew(-6deg); font-size: 26px }
+#linkAddress { overflow-wrap: anywhere; color: var(--paper) }
+#newLink { color: var(--gold); background: transparent; border-color: transparent }
+#newLink:hover { text-decoration: underline }
+#credentials p { margin: 0 }
+#accountPanel .switch button, #leaderboard .switch button { padding-inline: 4px }
+#accountError { color: #ff9f9f }
+#accountError:empty, #rankMessage:empty { display: none }
+#publicName {
+  color: var(--gold);
+  font: 700 26px/1.1 var(--label);
+  overflow-wrap: anywhere;
+}
+#rankLogin, #signOut { margin-top: 18px; width: 100% }
+#editKeys, #customize { width: 100%; margin-top: 14px; color: var(--gold) }
+#keyPanel {
+  width: min(510px,94vw);
+  border-top: 4px solid var(--gold);
+  font: 700 18px var(--label, Barlow, sans-serif);
+}
+#keyPanel h2 { margin-bottom: 15px }
+#keyPanel :is(.switch,.keyActions) { display: grid; grid-template-columns: 1fr 1fr; gap: 7px }
+#keyPanel button:not(.close) { padding: 6px 4px; min-height: 40px; font-size: clamp(15px,3.8vw,18px) }
+#keyPanel p { font: 14px/1.4 Arial,sans-serif; margin: 13px 0 }
+#keyGrid {
+  display: grid;
+  grid-template-columns: 1fr 29% 29%;
+  align-items: center;
+  gap: 6px 9px;
+}
+#keyGrid strong { color: var(--gold); text-transform: uppercase; font-size: 15px; letter-spacing: .04em }
+#keyGrid strong:not(:first-child), #keyGrid .unused { text-align: center }
+#keyGrid .unused { opacity: .45 }
+#keyGrid button { background: #282539; border: 1px solid #504969; box-shadow: inset 0 -3px #141021; border-radius: 6px; text-transform: none }
+#keyGrid button.changed { color: var(--gold); border-color: #99732e }
+#keyGrid button:hover, #keyGrid button:focus-visible { border-color: var(--gold) }
+#keyGrid button[aria-pressed="true"] { color: var(--ink); background: var(--gold); box-shadow: none }
+#keyPanel #keyStatus { min-height: 2.8em; color: var(--gold); margin: 9px 0 }
+#keyPanel button:disabled { opacity: .6; cursor: default }
+#passwordSetup { display: grid; gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--edge) }
+#passwordSetup h3 { font-size: 23px; transform: skew(-6deg) }
+#passwordSetup p { margin: 0; color: #d1ced8 }
+#passwordSaved { color: var(--gold) }
+#leaderboard { border-top-color: var(--gold) }
+#leaderboard .switch { grid-template-columns: repeat(3, 1fr) }
+#rankTime { color: var(--muted); font-size: 13px; margin-top: 10px }
+#rankMessage {
+  text-align: center;
+  padding: 32px 12px;
+  border-radius: 5px;
+  background: #100f17;
+}
+#leaderboard table { table-layout: fixed; font-size: 18px }
+#leaderboard th { color: var(--muted); font-size: 15px; letter-spacing: .07em }
+#leaderboard :is(td,th):first-child { width: 56px; text-align: center }
+#leaderboard :is(td,th):last-child { width: 66px; text-align: right; padding-right: 14px }
+#leaderboard td { padding-block: 10px; overflow-wrap: anywhere }
+#leaderboard td:first-child { color: var(--muted); font: 400 19px var(--display) }
+#leaderboard [data-rank="1"] { background: linear-gradient(90deg, #ffcb3224, #ffcb3205); color: var(--gold) }
+#leaderboard [data-rank="1"] td:first-child { color: var(--gold) }
+#leaderboard [data-rank="2"] td:first-child { color: #e1e7fb }
+#leaderboard [data-rank="3"] td:first-child { color: #f8a871 }
+@media (max-width: 760px) {
+  #rankings { width: 38px; padding: 0 }
+  #rankings span { display: none }
+}
+@media (max-width: 540px) {
+  #account svg { display: none }
+  #account span { max-width: 58px }
+}
+@media (max-width: 445px) {
+  body:has(#select:not([hidden])) #help { width: 38px; font-size: 0; gap: 0 }
+  body:has(#select:not([hidden])) #help svg { display: block; flex-shrink: 0 }
+}
+@media (max-width: 365px) {
+  body:has(#select:not([hidden])) .brand { font-size: 0 }
+  body:has(#select:not([hidden])) .brand img { width: 29px }
+  #credentials .switch button, #leaderboard .switch button { font-size: 15px }
+}
