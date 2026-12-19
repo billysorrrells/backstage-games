@@ -259,3 +259,4 @@ header{height:44px}
 }
 
 .credit{position:relative;z-index:3;margin:0;padding:8px 18px 12px;font:15px/1.45 system-ui,sans-serif;color:#d5d8e6;text-align:center}.credit a{color:#ffd35a}
+body:has(#arena:not([hidden])) #billo-banner{display:none}
