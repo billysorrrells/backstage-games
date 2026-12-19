@@ -1,0 +1,210 @@
+[
+ {
+  "id": "mark-normand",
+  "name": "The Host",
+  "shortName": "Host",
+  "style": 0,
+  "move": {
+   "name": "Wrong Headliner",
+   "kind": "dash",
+   "description": "Give the wrong name and rush past the front row before anyone checks the marquee."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-0.webp",
+  "card": "/billotech/games/comedy-combat/card-0.webp"
+ },
+ {
+  "id": "rebecca-trent",
+  "name": "The Door Guy",
+  "shortName": "Door Guy",
+  "style": 5,
+  "move": {
+   "name": "Last Call",
+   "kind": "dash",
+   "description": "Charge through the swinging doors and show your rivals the exit."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-1.webp",
+  "card": "/billotech/games/comedy-combat/card-1.webp"
+ },
+ {
+  "id": "josie-marcellino",
+  "name": "The Roaster",
+  "shortName": "Roaster",
+  "style": 3,
+  "move": {
+   "name": "Summer Roast",
+   "kind": "blast",
+   "description": "Hurl a flaming trophy and roast the rival in its path."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-2.webp",
+  "card": "/billotech/games/comedy-combat/card-2.webp"
+ },
+ {
+  "id": "christine-evans",
+  "name": "The Headliner",
+  "shortName": "Headliner",
+  "style": 4,
+  "move": {
+   "name": "Stoke the Bonfire",
+   "kind": "slam",
+   "description": "Ignite a roaring campfire that launches everyone standing close."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-3.webp",
+  "card": "/billotech/games/comedy-combat/card-3.webp"
+ },
+ {
+  "id": "mike-harrington",
+  "name": "The Day Job",
+  "shortName": "Day Job",
+  "style": 4,
+  "move": {
+   "name": "Performance Review",
+   "kind": "counter",
+   "description": "Clock in, duck the boss\u2019s swing and stamp a rejection across his forehead."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-4.webp",
+  "card": "/billotech/games/comedy-combat/card-4.webp"
+ },
+ {
+  "id": "tim-dillon",
+  "name": "The Producer",
+  "shortName": "Producer",
+  "style": 2,
+  "move": {
+   "name": "Fake Business",
+   "kind": "blast",
+   "description": "Hurl a brick of cash and send the recipient flying."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-5.webp",
+  "card": "/billotech/games/comedy-combat/card-5.webp"
+ },
+ {
+  "id": "aaron-berg",
+  "name": "The Open Micer",
+  "shortName": "Open Micer",
+  "style": 1,
+  "move": {
+   "name": "25 Sets",
+   "kind": "dash",
+   "description": "Sprint past a row of microphones and bowl over anyone between gigs."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-6.webp",
+  "card": "/billotech/games/comedy-combat/card-6.webp"
+ },
+ {
+  "id": "jamar-neighbors",
+  "name": "The Front Row",
+  "shortName": "Front Row",
+  "style": 0,
+  "move": {
+   "name": "The Wave",
+   "kind": "slam",
+   "description": "Raise a tidal wave on both sides and launch the front row."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-7.webp",
+  "card": "/billotech/games/comedy-combat/card-7.webp"
+ },
+ {
+  "id": "jared-freid",
+  "name": "The No-Show",
+  "shortName": "No-Show",
+  "style": 0,
+  "move": {
+   "name": "Left on Read",
+   "kind": "stun",
+   "description": "Send a typing bubble that leaves your opponent waiting for a reply."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-0.webp",
+  "card": "/billotech/games/comedy-combat/card-0.webp"
+ },
+ {
+  "id": "josh-adam-meyers",
+  "name": "The House Band",
+  "shortName": "House Band",
+  "style": 0,
+  "move": {
+   "name": "Skip to the Chorus",
+   "kind": "blast",
+   "description": "Cut the setup short and belt a power chord that blows the front row back."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-1.webp",
+  "card": "/billotech/games/comedy-combat/card-1.webp"
+ },
+ {
+  "id": "jim-norton",
+  "name": "The Photographer",
+  "shortName": "Photographer",
+  "style": 4,
+  "move": {
+   "name": "Backstage Flash",
+   "kind": "stun",
+   "description": "Sneak past the velvet rope and freeze a rival in the glare of a souvenir photo."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-2.webp",
+  "card": "/billotech/games/comedy-combat/card-2.webp"
+ },
+ {
+  "id": "nina-kharoufeh",
+  "name": "The Closer",
+  "shortName": "Closer",
+  "style": 2,
+  "move": {
+   "name": "Beat the Bell",
+   "kind": "counter",
+   "description": "Slip an incoming hit and answer it with a boxing glove counter."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-3.webp",
+  "card": "/billotech/games/comedy-combat/card-3.webp"
+ },
+ {
+  "id": "bobby-kelly",
+  "name": "The Bartender",
+  "shortName": "Bartender",
+  "style": 1,
+  "move": {
+   "name": "Butter Knuckles",
+   "kind": "slam",
+   "description": "Punch a giant stick of butter so hard the splash flips every nearby rival."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-4.webp",
+  "card": "/billotech/games/comedy-combat/card-4.webp"
+ },
+ {
+  "id": "kevin-ryan",
+  "name": "The Busboy",
+  "shortName": "Busboy",
+  "style": 3,
+  "move": {
+   "name": "Put a Lid on It",
+   "kind": "counter",
+   "description": "Catch a hit on a metal trash can lid and send it right back."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-5.webp",
+  "card": "/billotech/games/comedy-combat/card-5.webp"
+ },
+ {
+  "id": "dave-attell",
+  "name": "The Cook",
+  "shortName": "Cook",
+  "style": 1,
+  "move": {
+   "name": "Hot Cross Buns",
+   "kind": "blast",
+   "description": "Launch a piping hot bun that knocks a rival off their mark."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-6.webp",
+  "card": "/billotech/games/comedy-combat/card-6.webp"
+ },
+ {
+  "id": "h-foley",
+  "name": "The Roadie",
+  "shortName": "Roadie",
+  "style": 4,
+  "move": {
+   "name": "Bulk Pickup",
+   "kind": "slam",
+   "description": "Drop an entire living room on the curb. The impact launches nearby rivals."
+  },
+  "portrait": "/billotech/games/comedy-combat/head-7.webp",
+  "card": "/billotech/games/comedy-combat/card-7.webp"
+ }
+]
